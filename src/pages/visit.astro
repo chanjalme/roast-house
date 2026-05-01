@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHead from "../components/SectionHead.astro";
+import VisitCard from "../components/VisitCard.astro";
+import StaticMap from "../components/StaticMap.astro";
+---
+<BaseLayout title="Visit us" description="42 Mahogany Street, Poblacion, Makati. Open daily 7am to 6pm. Free wifi, all-day workspace.">
+  <section class="py-16 md:py-20 px-7 mx-auto max-w-[820px] text-center" data-reveal>
+    <SectionHead
+      as="h1"
+      kicker="Visit us"
+      title="Come say hi."
+      lede="A neighborhood roastery and café in Poblacion. We're easy to find, hard to leave."
+      align="center"
+    />
+  </section>
+
+  <section class="px-7 mx-auto max-w-[1140px] mb-10" data-reveal>
+    <StaticMap />
+  </section>
+
+  <section class="px-7 mx-auto max-w-[1140px] py-10" data-reveal>
+    <VisitCard />
+  </section>
+
+  <section class="px-7 mx-auto max-w-[820px] py-16 md:py-20 border-t border-espresso/10" data-reveal>
+    <h2 class="font-serif text-3xl md:text-4xl font-semibold text-espresso text-center m-0 mb-10">
+      Getting here.
+    </h2>
+    <ul class="list-none p-0 m-0 grid gap-5 md:grid-cols-3 text-coffee">
+      <li class="bg-paper border border-espresso/10 rounded-card p-6">
+        <h3 class="font-sans text-xs uppercase tracking-[0.18em] text-copper font-semibold m-0 mb-2">By car</h3>
+        <p class="text-[15px] leading-relaxed text-text-muted m-0">
+          Street parking on Mahogany and free lot for two cars off the side alley. Heads up: traffic's a beast after 5pm.
+        </p>
+      </li>
+      <li class="bg-paper border border-espresso/10 rounded-card p-6">
+        <h3 class="font-sans text-xs uppercase tracking-[0.18em] text-copper font-semibold m-0 mb-2">By transit</h3>
+        <p class="text-[15px] leading-relaxed text-text-muted m-0">
+          Five minutes' walk from Don Pedro / Kalayaan jeepney stop. Grab and Angkas drop right at the door.
+        </p>
+      </li>
+      <li class="bg-paper border border-espresso/10 rounded-card p-6">
+        <h3 class="font-sans text-xs uppercase tracking-[0.18em] text-copper font-semibold m-0 mb-2">Accessibility</h3>
+        <p class="text-[15px] leading-relaxed text-text-muted m-0">
+          Single step at the entrance, ramp on request. Inside is one level. Bathroom is small but accessible. Ask any of us.
+        </p>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

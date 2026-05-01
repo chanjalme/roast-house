@@ -1,0 +1,62 @@
+---
+import { address, contact } from "../data/site.ts";
+import { hours } from "../data/hours.ts";
+---
+<div class="bg-paper border border-espresso/10 rounded-card grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-14 p-8 md:p-14 items-start">
+  <div>
+    <h3 class="font-sans text-sm uppercase tracking-[0.16em] text-copper font-semibold m-0 mb-3.5">
+      Where we are
+    </h3>
+    <address class="not-italic text-coffee text-[18px] leading-loose m-0 mb-6 font-medium">
+      {address.street}<br />
+      {address.district}<br />
+      {address.region}
+    </address>
+    <a
+      href={address.mapsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-espresso text-foam font-semibold text-sm transition-all duration-300 hover:bg-coffee hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+    >
+      Get directions →
+    </a>
+  </div>
+
+  <div>
+    <h3 class="font-sans text-sm uppercase tracking-[0.16em] text-copper font-semibold m-0 mb-3.5">
+      Hours
+    </h3>
+    <ul class="list-none p-0 m-0 mb-7">
+      {hours.map((row) => (
+        <li class="flex justify-between py-2.5 text-[15px] text-coffee border-b border-dashed border-espresso/10 last:border-b-0">
+          <span>{row.label}</span>
+          <span class="text-text-muted">{row.open} — {row.close}</span>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="font-sans text-sm uppercase tracking-[0.16em] text-copper font-semibold m-0 mb-3.5">
+      Contact
+    </h3>
+    <ul class="list-none p-0 m-0">
+      <li class="flex justify-between py-2.5 text-[15px] text-coffee border-b border-dashed border-espresso/10">
+        <span>Phone</span>
+        <a
+          href={`tel:${contact.phoneTel}`}
+          class="text-text-muted hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded-sm"
+        >
+          {contact.phone}
+        </a>
+      </li>
+      <li class="flex justify-between py-2.5 text-[15px] text-coffee">
+        <span>Email</span>
+        <a
+          href={`mailto:${contact.email}`}
+          class="text-text-muted hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded-sm"
+        >
+          {contact.email}
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

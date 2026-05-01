@@ -1,0 +1,45 @@
+---
+import { address } from "../data/site.ts";
+---
+<div class="relative bg-paper border border-espresso/10 rounded-card overflow-hidden aspect-[16/9] md:aspect-[2/1]">
+  <div
+    class="absolute inset-0"
+    style="background:
+      repeating-linear-gradient(0deg,  rgba(74, 46, 31, 0.08) 0 1px, transparent 1px 56px),
+      repeating-linear-gradient(90deg, rgba(74, 46, 31, 0.08) 0 1px, transparent 1px 56px),
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(184, 107, 58, 0.12), transparent 70%),
+      var(--color-bg-warm);
+    "
+    aria-hidden="true"
+  ></div>
+
+  <div class="absolute inset-0 grid place-items-center">
+    <div class="relative">
+      <span
+        class="absolute left-1/2 top-full -translate-x-1/2 mt-2 whitespace-nowrap text-coffee text-xs font-semibold uppercase tracking-wider bg-paper border border-espresso/10 rounded-full px-3 py-1 shadow-sm"
+      >
+        {address.street}
+      </span>
+      <svg
+        viewBox="0 0 32 44"
+        class="w-9 h-12 drop-shadow-[0_6px_8px_rgba(43,26,18,0.35)] text-copper"
+        aria-hidden="true"
+      >
+        <path
+          d="M16 0C7.2 0 0 7.2 0 16c0 11 16 28 16 28s16-17 16-28C32 7.2 24.8 0 16 0z"
+          fill="currentColor"
+        />
+        <circle cx="16" cy="16" r="6" fill="var(--color-bg)" />
+      </svg>
+    </div>
+  </div>
+
+  <a
+    href={address.mapsUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="absolute bottom-3 right-3 bg-paper text-coffee text-xs font-semibold px-3 py-2 rounded-full border border-espresso/10 hover:bg-espresso hover:text-foam transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+  >
+    Open in Google Maps
+  </a>
+</div>
