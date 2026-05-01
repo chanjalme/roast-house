@@ -50,16 +50,16 @@ const stats = [
     heroImageAlt="A barista pouring milk into a coffee cup, creating latte art"
   />
 
-  <ValueStrip items={valueProps} />
+  <ValueStrip items={valueProps} marquee />
 
-  <section id="menu" class="py-24">
+  <section id="menu" class="py-24" data-reveal>
     <div class="mx-auto max-w-[1140px] px-7">
       <SectionHead
         kicker="The menu"
         title="Hand-picked, hand-pulled."
         lede="A short menu, done right. Rotating seasonally with our roaster's pick of the month."
       />
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal-stagger>
         {featuredMenu.map((entry) => <MenuItem entry={entry} />)}
       </div>
     </div>

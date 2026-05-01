@@ -10,8 +10,8 @@ const { entry } = Astro.props;
 const { name, description, price, currency, image } = entry.data;
 const priceLabel = `${currency}${price}`;
 ---
-<article class="bg-paper border border-espresso/10 rounded-card overflow-hidden grid grid-cols-[120px_1fr] md:grid-cols-[200px_1fr] transition-transform transition-shadow duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(43,26,18,0.12)]">
-  <div class="relative">
+<article class="group bg-paper border border-espresso/10 rounded-card overflow-hidden grid grid-cols-[120px_1fr] md:grid-cols-[200px_1fr] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(43,26,18,0.16)] hover:border-copper/30">
+  <div class="relative overflow-hidden">
     <Image
       src={image}
       alt={name}
@@ -19,7 +19,7 @@ const priceLabel = `${currency}${price}`;
       height={300}
       loading="lazy"
       decoding="async"
-      class="w-full h-full object-cover block"
+      class="w-full h-full object-cover block transition-transform duration-500 ease-out group-hover:scale-105"
     />
   </div>
   <div class="p-6">

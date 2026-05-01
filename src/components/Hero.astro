@@ -24,22 +24,30 @@ const {
   heroImageAlt,
 } = Astro.props;
 ---
-<section class="mx-auto max-w-[1140px] px-7 grid items-center gap-14 py-14 md:py-14 md:pb-24 md:grid-cols-[1.2fr_1fr] grid-cols-1">
-  <div class="md:order-1 order-2">
+<section class="relative mx-auto max-w-[1140px] px-7 grid items-center gap-14 py-14 md:py-14 md:pb-24 md:grid-cols-[1.2fr_1fr] grid-cols-1 overflow-hidden">
+  <div class="pointer-events-none absolute inset-0 -z-0" aria-hidden="true">
+    <span class="floating-bean b1 absolute top-[14%] left-[6%] w-3.5 h-5 rounded-[50%/45%] bg-espresso/35"></span>
+    <span class="floating-bean b2 absolute top-[68%] left-[12%] w-2.5 h-4 rounded-[50%/45%] bg-coffee/30"></span>
+    <span class="floating-bean b3 absolute top-[28%] right-[8%] w-3 h-4 rounded-[50%/45%] bg-copper/30"></span>
+    <span class="floating-bean b4 absolute top-[78%] right-[14%] w-3.5 h-5 rounded-[50%/45%] bg-espresso/25"></span>
+    <span class="floating-bean b5 absolute top-[48%] left-[44%] w-2 h-3 rounded-[50%/45%] bg-coffee/25"></span>
+  </div>
+
+  <div class="md:order-1 order-2 relative z-10">
     {eyebrow && (
-      <p class="font-sans text-[13px] uppercase tracking-[0.16em] text-copper font-semibold mb-5">
+      <p class="hero-eyebrow font-sans text-[13px] uppercase tracking-[0.16em] text-copper font-semibold mb-5">
         {eyebrow}
       </p>
     )}
-    <h1 class="font-serif font-semibold text-espresso leading-[1.02] m-0 text-[clamp(48px,7vw,92px)]">
+    <h1 class="hero-title font-serif font-semibold text-espresso leading-[1.02] m-0 text-[clamp(48px,7vw,92px)]">
       {title}
       {titleEm && <em class="font-semibold text-copper italic">{titleEm}</em>}
     </h1>
-    <p class="mt-5 mb-8 text-text-muted text-lg max-w-[520px]">{lede}</p>
-    <div class="flex items-center gap-2 flex-wrap">
+    <p class="hero-lede mt-5 mb-8 text-text-muted text-lg max-w-[520px]">{lede}</p>
+    <div class="hero-actions flex items-center gap-2 flex-wrap">
       <a
         href={primaryCta.href}
-        class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-espresso text-foam font-semibold text-sm transition-colors hover:bg-coffee focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+        class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-espresso text-foam font-semibold text-sm transition-all duration-300 hover:bg-coffee hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
       >
         {primaryCta.label}
       </a>
@@ -54,8 +62,15 @@ const {
     </div>
   </div>
 
-  <div class="md:order-2 order-1 relative">
-    <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-copper/20 via-cream/30 to-transparent blur-2xl pointer-events-none" aria-hidden="true"></div>
+  <div class="md:order-2 order-1 relative z-10 hero-image-wrap">
+    <div class="hero-glow absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-copper/25 via-cream/35 to-transparent blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+    <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-2 h-16 pointer-events-none" aria-hidden="true">
+      <span class="drifting-steam s1 absolute left-[-12px] top-0 w-1.5 h-12 rounded-full bg-gradient-to-t from-transparent via-coffee/30 to-transparent blur-[2px]"></span>
+      <span class="drifting-steam s2 absolute left-0 top-0 w-1.5 h-14 rounded-full bg-gradient-to-t from-transparent via-coffee/35 to-transparent blur-[2px]"></span>
+      <span class="drifting-steam s3 absolute left-[12px] top-0 w-1.5 h-12 rounded-full bg-gradient-to-t from-transparent via-coffee/30 to-transparent blur-[2px]"></span>
+    </div>
+
     <Image
       src={heroImage}
       alt={heroImageAlt}

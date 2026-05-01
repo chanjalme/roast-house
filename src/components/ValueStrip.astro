@@ -6,17 +6,36 @@ interface Item {
 
 interface Props {
   items: Item[];
+  marquee?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, marquee = false } = Astro.props;
+const looped = marquee ? [...items, ...items] : items;
 ---
-<aside class="relative z-10 mx-auto max-w-[1140px] px-7" aria-label="At a glance">
-  <ul class="bg-paper border border-espresso/10 rounded-card grid grid-cols-2 md:grid-cols-4 gap-4 p-5 text-coffee text-sm font-medium -mt-10 md:-mt-10 list-none m-0">
-    {items.map((item) => (
-      <li class="inline-flex items-center gap-2.5">
-        <span class="text-lg" aria-hidden="true">{item.icon}</span>
-        <span>{item.label}</span>
-      </li>
-    ))}
-  </ul>
+<aside class="relative z-10 mx-auto max-w-[1140px] px-7" aria-label="At a glance" data-reveal>
+  {marquee ? (
+    <div class="marquee-wrap bg-paper border border-espresso/10 rounded-card -mt-10 md:-mt-10 overflow-hidden p-5">
+      <ul
+        class="marquee-track flex w-max gap-12 list-none m-0 text-coffee text-sm font-medium whitespace-nowrap"
+        aria-label="Brand values"
+      >
+        {looped.map((item, idx) => (
+          <li class="inline-flex items-center gap-2.5" aria-hidden={idx >= items.length ? "true" : undefined}>
+            <span class="text-lg" aria-hidden="true">{item.icon}</span>
+            <span>{item.label}</span>
+            <span class="text-copper/40 ml-6 select-none" aria-hidden="true">●</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : (
+    <ul class="bg-paper border border-espresso/10 rounded-card grid grid-cols-2 md:grid-cols-4 gap-4 p-5 text-coffee text-sm font-medium -mt-10 md:-mt-10 list-none m-0">
+      {items.map((item) => (
+        <li class="inline-flex items-center gap-2.5">
+          <span class="text-lg" aria-hidden="true">{item.icon}</span>
+          <span>{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  )}
 </aside>
