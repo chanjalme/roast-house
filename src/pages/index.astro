@@ -9,6 +9,8 @@ import StoryTeaser from "../components/StoryTeaser.astro";
 import QuoteBlock from "../components/QuoteBlock.astro";
 import VisitTeaser from "../components/VisitTeaser.astro";
 import { site } from "../data/site.ts";
+import heroImage from "../assets/hero/coffee.jpg";
+import storyImage from "../assets/story/cafe.jpg";
 
 const valueProps = [
   { icon: "☕", label: "Single-origin beans" },
@@ -44,6 +46,8 @@ const stats = [
     lede="A neighborhood roastery and café. Single-origin beans, hand-pulled espresso, and pastries baked at 5am every morning."
     primaryCta={{ label: "See the menu", href: "/menu" }}
     secondaryCta={{ label: "Get directions →", href: "/visit" }}
+    heroImage={heroImage}
+    heroImageAlt="A barista pouring milk into a coffee cup, creating latte art"
   />
 
   <ValueStrip items={valueProps} />
@@ -66,6 +70,8 @@ const stats = [
     title="Eleven years of getting it right."
     paragraphs={storyParagraphs}
     stats={stats}
+    image={storyImage}
+    imageAlt="A warm, dimly lit corner of the Roast House café"
   />
 
   <QuoteBlock

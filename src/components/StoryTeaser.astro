@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import StatGrid from "./StatGrid.astro";
 
 interface Props {
@@ -6,9 +8,11 @@ interface Props {
   title: string;
   paragraphs: string[];
   stats: { value: string; label: string }[];
+  image?: ImageMetadata;
+  imageAlt?: string;
 }
 
-const { kicker, title, paragraphs, stats } = Astro.props;
+const { kicker, title, paragraphs, stats, image, imageAlt } = Astro.props;
 ---
 <section class="border-t border-espresso/10 mt-24 py-24">
   <div class="mx-auto max-w-[1140px] px-7 grid items-center gap-16 grid-cols-1 md:grid-cols-[1.2fr_1fr]">
@@ -25,6 +29,19 @@ const { kicker, title, paragraphs, stats } = Astro.props;
         </p>
       ))}
     </div>
-    <StatGrid stats={stats} />
+    <div class="flex flex-col gap-6">
+      {image && imageAlt && (
+        <Image
+          src={image}
+          alt={imageAlt}
+          width={520}
+          height={400}
+          loading="lazy"
+          decoding="async"
+          class="w-full h-[260px] md:h-[320px] object-cover rounded-card shadow-[0_20px_40px_rgba(43,26,18,0.18)]"
+        />
+      )}
+      <StatGrid stats={stats} />
+    </div>
   </div>
 </section>
