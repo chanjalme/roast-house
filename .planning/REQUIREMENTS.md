@@ -9,12 +9,12 @@ Requirements for the deployable portfolio piece. Each maps to a roadmap phase.
 
 ### Setup
 
-- [ ] **SETUP-01**: Astro 5 project scaffolded inside `~/sites/coffee-shop/` with TypeScript strict mode and dependencies installed
-- [ ] **SETUP-02**: Existing prototype `index.html` and `styles.css` moved to `archive/` (not deleted) as the visual + content reference
-- [ ] **SETUP-03**: Tailwind CSS v4 wired via `@tailwindcss/vite` plugin in `astro.config.mjs`, with `@import "tailwindcss";` in `src/styles/global.css`
-- [ ] **SETUP-04**: A test Tailwind utility (`bg-red-500` or similar) renders correctly on `npm run dev` and persists through `npm run build && npm run preview`
-- [ ] **SETUP-05**: `.gitignore` includes `node_modules/`, `dist/`, `.astro/`, `.env`, `.DS_Store`, `*.log`, and the first commit excludes `node_modules/`
-- [ ] **SETUP-06**: Self-hosted fonts installed via `@fontsource-variable/fraunces` and `@fontsource-variable/inter`
+- [x] **SETUP-01**: Astro 5 project scaffolded inside `~/sites/coffee-shop/` with TypeScript strict mode and dependencies installed
+- [x] **SETUP-02**: Existing prototype `index.html` and `styles.css` moved to `archive/` (not deleted) as the visual + content reference
+- [x] **SETUP-03**: Tailwind CSS v4 wired via `@tailwindcss/vite` plugin in `astro.config.mjs`, with `@import "tailwindcss";` in `src/styles/global.css`
+- [x] **SETUP-04**: A test Tailwind utility (`bg-red-500` or similar) renders correctly on `npm run dev` and persists through `npm run build && npm run preview`
+- [x] **SETUP-05**: `.gitignore` includes `node_modules/`, `dist/`, `.astro/`, `.env`, `.DS_Store`, `*.log`, and the first commit excludes `node_modules/`
+- [x] **SETUP-06**: Self-hosted fonts installed via `@fontsource-variable/fraunces` and `@fontsource-variable/inter`
 
 ### Shell (layout + design tokens)
 
@@ -155,12 +155,12 @@ Updated during roadmap creation. Each requirement maps to exactly one phase.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SETUP-01 | Phase 1 | Pending |
-| SETUP-02 | Phase 1 | Pending |
-| SETUP-03 | Phase 1 | Pending |
-| SETUP-04 | Phase 1 | Pending |
-| SETUP-05 | Phase 1 | Pending |
-| SETUP-06 | Phase 1 | Pending |
+| SETUP-01 | Phase 1 | Complete |
+| SETUP-02 | Phase 1 | Complete |
+| SETUP-03 | Phase 1 | Complete |
+| SETUP-04 | Phase 1 | Complete |
+| SETUP-05 | Phase 1 | Complete |
+| SETUP-06 | Phase 1 | Complete |
 | SHELL-01 | Phase 2 | Pending |
 | SHELL-02 | Phase 2 | Pending |
 | SHELL-03 | Phase 2 | Pending |

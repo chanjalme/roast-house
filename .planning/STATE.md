@@ -1,3 +1,5 @@
+
+
 # Project State
 
 ## Project Reference
@@ -5,29 +7,29 @@
 See: .planning/PROJECT.md (updated 2026-05-02)
 
 **Core value:** A live, deployed Roast House site that demonstrates clean, modern, accessible web design and gives the builder hands-on Astro + Tailwind fluency.
-**Current focus:** Phase 1 — Scaffold
+**Current focus:** Phase 2 — Shell (layout + design tokens)
 
 ## Current Position
 
-Phase: 1 of 7 (Scaffold)
-Plan: 0 of 2 in current phase
+Phase: 2 of 7 (shell (layout + design tokens))
+Plan: Not started
 Status: Ready to plan
-Last activity: 2026-05-02 — Project initialized via `/gsd-new-project`. Research complete, requirements defined, roadmap created.
+Last activity: 2026-05-01
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] 14% (1 of 7 phases)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: —
-- Total execution time: —
+- Total plans completed: 2
+- Average duration: ~5 minutes (rough)
+- Total execution time: ~10 minutes (Phase 1 execution; setup + research were separate)
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| — | — | — | — |
+| 1. Scaffold | 2 | ~10 min | ~5 min |
 
 *Updated after each plan completion*
 
@@ -62,6 +64,6 @@ None yet. Watch items: Tailwind v3 vs v4 install confusion (Pitfall 1), `node_mo
 
 ## Session Continuity
 
-Last session: 2026-05-02 (initial GSD setup, ~3 hours)
-Stopped at: Full GSD setup complete (PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, research/, CLAUDE.md, governance scaffold, Obsidian project note). 7 atomic commits in `main`. Ready to plan Phase 1.
-Next concrete action: From inside `~/sites/coffee-shop/`, run `/gsd-resume-work` then `/gsd-plan-phase 1` to break Phase 1 (Scaffold) into atomic tasks. Then `/gsd-execute-phase 1` to scaffold the Astro project.
+Last session: 2026-05-02 (initial GSD setup + Phase 1 execution, ~3.5 hours)
+Stopped at: Phase 1 (Scaffold) complete and committed. Astro 6.2.1 dev server confirmed responding; Tailwind v4 production build verified. 10 atomic commits in `main`.
+Next concrete action: Run `/gsd-plan-phase 2` to break Phase 2 (Shell) into atomic tasks. Phase 2 builds the real `BaseLayout.astro` (header with mobile menu, footer, font preload, SEO defaults), declares the `@theme` brand tokens (palette + Fraunces/Inter font stacks), creates `src/data/{site,nav,hours}.ts`. After plan, `/gsd-execute-phase 2` to ship the layout shell.

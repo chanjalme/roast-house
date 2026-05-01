@@ -6,7 +6,7 @@ Roast House evolves from a single static HTML+CSS prototype into a multi-page, d
 
 ## Phases
 
-- [ ] **Phase 1: Scaffold** — Astro 5 + Tailwind v4 baseline with one styled placeholder page
+- [x] **Phase 1: Scaffold** — Astro 5 + Tailwind v4 baseline with one styled placeholder page (completed 2026-05-01)
 - [ ] **Phase 2: Shell** — BaseLayout, header, footer, design tokens, self-hosted fonts
 - [ ] **Phase 3: Home Page** — Port the prototype's home page sections into Astro components
 - [ ] **Phase 4: Menu + Content Collection** — Astro content collection for menu items, full menu page, refactor home featured strip
@@ -31,7 +31,7 @@ Roast House evolves from a single static HTML+CSS prototype into a multi-page, d
 4. `.gitignore` excludes `node_modules/`, `dist/`, `.astro/`, `.env`; first Astro-scaffolded commit does not contain `node_modules/`
 5. Fontsource font packages installed (importing them works without errors)
 
-**Plans:** TBD (estimated 2 plans)
+**Plans:** 0/2 plans complete
 
 Plans:
 - [ ] 01-01: Scaffold Astro + archive prototype + commit clean
@@ -187,7 +187,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Scaffold | 0/2 | Not started | - |
+| 1. Scaffold | 0/2 | Complete    | 2026-05-01 |
 | 2. Shell | 0/2 | Not started | - |
 | 3. Home Page | 0/2 | Not started | - |
 | 4. Menu + Content Collection | 0/2 | Not started | - |
