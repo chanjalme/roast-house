@@ -8,7 +8,7 @@ Roast House evolves from a single static HTML+CSS prototype into a multi-page, d
 
 - [x] **Phase 1: Scaffold** — Astro 5 + Tailwind v4 baseline with one styled placeholder page (completed 2026-05-01)
 - [x] **Phase 2: Shell** — BaseLayout, header, footer, design tokens, self-hosted fonts (completed 2026-05-01)
-- [ ] **Phase 3: Home Page** — Port the prototype's home page sections into Astro components
+- [x] **Phase 3: Home Page** — Port the prototype's home page sections into Astro components (completed 2026-05-01)
 - [ ] **Phase 4: Menu + Content Collection** — Astro content collection for menu items, full menu page, refactor home featured strip
 - [ ] **Phase 5: Story, Visit, Depth + Gallery** — Story page, Visit page, Journal/Beans page, photo gallery
 - [ ] **Phase 6: SEO, A11y, Performance, Deploy** — Per-page meta, JSON-LD, sitemap, accessibility pass, Lighthouse 90+, live URL on Netlify
@@ -77,7 +77,7 @@ Plans:
 4. With `prefers-reduced-motion: reduce` enabled in DevTools, the steam animation does not play
 5. `npm run build && npm run preview` produces a working production build (no purged classes)
 
-**Plans:** TBD (estimated 2 plans)
+**Plans:** 0/2 plans complete
 
 Plans:
 - [ ] 03-01: Hero + Cup + value-prop strip
@@ -189,7 +189,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 |-------|----------------|--------|-----------|
 | 1. Scaffold | 0/2 | Complete    | 2026-05-01 |
 | 2. Shell | 0/2 | Complete    | 2026-05-01 |
-| 3. Home Page | 0/2 | Not started | - |
+| 3. Home Page | 0/2 | Complete    | 2026-05-01 |
 | 4. Menu + Content Collection | 0/2 | Not started | - |
 | 5. Story, Visit, Depth + Gallery | 0/3 | Not started | - |
 | 6. SEO, A11y, Performance, Deploy | 0/4 | Not started | - |

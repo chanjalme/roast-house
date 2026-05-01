@@ -27,10 +27,10 @@ Requirements for the deployable portfolio piece. Each maps to a roadmap phase.
 
 ### Home page
 
-- [ ] **HOME-01**: `src/pages/index.astro` renders hero (brand, tagline, primary "See the menu" + secondary "Get directions" CTAs, hand-drawn cup motif), value-prop strip, featured menu (3 items), story teaser, press pull-quote, visit teaser
-- [ ] **HOME-02**: `Hero.astro`, `Cup.astro`, `QuoteBlock.astro`, `StatGrid.astro` components built and used appropriately
-- [ ] **HOME-03**: Home page visually matches the prototype's design at 320px, 768px, and 1024px viewports (port, not redesign)
-- [ ] **HOME-04**: Steam animation on the hero cup wrapped in `motion-safe:` so `prefers-reduced-motion: reduce` users do not see it
+- [x] **HOME-01**: `src/pages/index.astro` renders hero (brand, tagline, primary "See the menu" + secondary "Get directions" CTAs, hand-drawn cup motif), value-prop strip, featured menu (3 items), story teaser, press pull-quote, visit teaser
+- [x] **HOME-02**: `Hero.astro`, `Cup.astro`, `QuoteBlock.astro`, `StatGrid.astro` components built and used appropriately
+- [x] **HOME-03**: Home page visually matches the prototype's design at 320px, 768px, and 1024px viewports (port, not redesign)
+- [x] **HOME-04**: Steam animation on the hero cup wrapped in `motion-safe:` so `prefers-reduced-motion: reduce` users do not see it
 
 ### Menu page
 
@@ -167,10 +167,10 @@ Updated during roadmap creation. Each requirement maps to exactly one phase.
 | SHELL-04 | Phase 2 | Complete |
 | SHELL-05 | Phase 2 | Complete |
 | SHELL-06 | Phase 2 | Complete |
-| HOME-01 | Phase 3 | Pending |
-| HOME-02 | Phase 3 | Pending |
-| HOME-03 | Phase 3 | Pending |
-| HOME-04 | Phase 3 | Pending |
+| HOME-01 | Phase 3 | Complete |
+| HOME-02 | Phase 3 | Complete |
+| HOME-03 | Phase 3 | Complete |
+| HOME-04 | Phase 3 | Complete |
 | MENU-01 | Phase 4 | Pending |
 | MENU-02 | Phase 4 | Pending |
 | MENU-03 | Phase 4 | Pending |
