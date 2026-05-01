@@ -6,6 +6,8 @@
 
 
 
+
+
 # Project State
 
 ## Project Reference
@@ -17,7 +19,7 @@ See: .planning/PROJECT.md (updated 2026-05-02)
 
 ## Current Position
 
-Phase: 5 of 7 (story, visit, depth page + gallery)
+Phase: 6 of 7 (seo, accessibility, performance, deploy)
 Plan: Not started
 Status: Ready to plan
 Last activity: 2026-05-01
@@ -39,6 +41,7 @@ Progress: [███░░░░░░░] 29% (2 of 7 phases)
 | 2. Shell | 2 | ~15 min | ~7.5 min |
 | 3 | 0 | - | - |
 | 4 | 0 | - | - |
+| 5 | 0 | - | - |
 
 *Updated after each plan completion*
 

@@ -42,25 +42,25 @@ Requirements for the deployable portfolio piece. Each maps to a roadmap phase.
 
 ### Story page
 
-- [ ] **STORY-01**: `src/pages/story.astro` renders origin narrative ported from prototype, stat block (`StatGrid`), and a 4–6 milestone timeline of fictional events
-- [ ] **STORY-02**: Story page reuses `SectionHead.astro` and the editorial pattern set in shell phase
+- [x] **STORY-01**: `src/pages/story.astro` renders origin narrative ported from prototype, stat block (`StatGrid`), and a 4–6 milestone timeline of fictional events
+- [x] **STORY-02**: Story page reuses `SectionHead.astro` and the editorial pattern set in shell phase
 
 ### Visit page
 
-- [ ] **VISIT-01**: `src/pages/visit.astro` renders address, hours table by day, "Get directions" button wired to `https://www.google.com/maps/dir/?api=1&destination=...`, tap-to-call `tel:` link, tap-to-email `mailto:` link
-- [ ] **VISIT-02**: `VisitCard.astro` reusable component encapsulates address + hours + contact
-- [ ] **VISIT-03**: Static map image or styled placeholder displayed (no live Google Maps iframe)
+- [x] **VISIT-01**: `src/pages/visit.astro` renders address, hours table by day, "Get directions" button wired to `https://www.google.com/maps/dir/?api=1&destination=...`, tap-to-call `tel:` link, tap-to-email `mailto:` link
+- [x] **VISIT-02**: `VisitCard.astro` reusable component encapsulates address + hours + contact
+- [x] **VISIT-03**: Static map image or styled placeholder displayed (no live Google Maps iframe)
 
 ### Depth page (Journal recommended; Beans alternative)
 
-- [ ] **DEPTH-01**: Fifth page exists at `/journal` (recommended) or `/beans`, linked from header navigation
-- [ ] **DEPTH-02**: If Journal: index page `journal/index.astro` lists 2–4 markdown posts (title, date, excerpt). Per-post pages render at `journal/[slug].astro` via dynamic route. `journal` content collection with Zod schema. If Beans: 3–5 origin cards (region, altitude, varietal, process, tasting notes, fictional farmer/co-op)
+- [x] **DEPTH-01**: Fifth page exists at `/journal` (recommended) or `/beans`, linked from header navigation
+- [x] **DEPTH-02**: If Journal: index page `journal/index.astro` lists 2–4 markdown posts (title, date, excerpt). Per-post pages render at `journal/[slug].astro` via dynamic route. `journal` content collection with Zod schema. If Beans: 3–5 origin cards (region, altitude, varietal, process, tasting notes, fictional farmer/co-op)
 
 ### Photo gallery
 
-- [ ] **GALLERY-01**: `Gallery.astro` component renders a 3–6 photo grid using Astro's `<Image>` component, with explicit width/height to prevent CLS
-- [ ] **GALLERY-02**: 3–6 photos sourced from Unsplash, downloaded into `src/assets/`, attributed in alt text or a captions block (and in the README)
-- [ ] **GALLERY-03**: Gallery placed on either the Visit page or the Story page (single placement, not duplicated)
+- [x] **GALLERY-01**: `Gallery.astro` component renders a 3–6 photo grid using Astro's `<Image>` component, with explicit width/height to prevent CLS
+- [x] **GALLERY-02**: 3–6 photos sourced from Unsplash, downloaded into `src/assets/`, attributed in alt text or a captions block (and in the README)
+- [x] **GALLERY-03**: Gallery placed on either the Visit page or the Story page (single placement, not duplicated)
 
 ### SEO
 
@@ -176,16 +176,16 @@ Updated during roadmap creation. Each requirement maps to exactly one phase.
 | MENU-03 | Phase 4 | Complete |
 | MENU-04 | Phase 4 | Complete |
 | MENU-05 | Phase 4 | Complete |
-| STORY-01 | Phase 5 | Pending |
-| STORY-02 | Phase 5 | Pending |
-| VISIT-01 | Phase 5 | Pending |
-| VISIT-02 | Phase 5 | Pending |
-| VISIT-03 | Phase 5 | Pending |
-| DEPTH-01 | Phase 5 | Pending |
-| DEPTH-02 | Phase 5 | Pending |
-| GALLERY-01 | Phase 5 | Pending |
-| GALLERY-02 | Phase 5 | Pending |
-| GALLERY-03 | Phase 5 | Pending |
+| STORY-01 | Phase 5 | Complete |
+| STORY-02 | Phase 5 | Complete |
+| VISIT-01 | Phase 5 | Complete |
+| VISIT-02 | Phase 5 | Complete |
+| VISIT-03 | Phase 5 | Complete |
+| DEPTH-01 | Phase 5 | Complete |
+| DEPTH-02 | Phase 5 | Complete |
+| GALLERY-01 | Phase 5 | Complete |
+| GALLERY-02 | Phase 5 | Complete |
+| GALLERY-03 | Phase 5 | Complete |
 | SEO-01 | Phase 6 | Pending |
 | SEO-02 | Phase 6 | Pending |
 | SEO-03 | Phase 6 | Pending |

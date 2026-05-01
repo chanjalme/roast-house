@@ -10,7 +10,7 @@ Roast House evolves from a single static HTML+CSS prototype into a multi-page, d
 - [x] **Phase 2: Shell** — BaseLayout, header, footer, design tokens, self-hosted fonts (completed 2026-05-01)
 - [x] **Phase 3: Home Page** — Port the prototype's home page sections into Astro components (completed 2026-05-01)
 - [x] **Phase 4: Menu + Content Collection** — Astro content collection for menu items, full menu page, refactor home featured strip (completed 2026-05-01)
-- [ ] **Phase 5: Story, Visit, Depth + Gallery** — Story page, Visit page, Journal/Beans page, photo gallery
+- [x] **Phase 5: Story, Visit, Depth + Gallery** — Story page, Visit page, Journal/Beans page, photo gallery (completed 2026-05-01)
 - [ ] **Phase 6: SEO, A11y, Performance, Deploy** — Per-page meta, JSON-LD, sitemap, accessibility pass, Lighthouse 90+, live URL on Netlify
 - [ ] **Phase 7: Case Study README** — README that doubles as a portfolio case study
 
@@ -123,7 +123,7 @@ Plans:
 4. Image attribution is present in alt text or a captions block (and noted in the README backlog for Phase 7)
 5. If Journal: index page lists 2–4 markdown posts; per-post pages render at `/journal/<slug>` via dynamic route. If Beans: 3–5 origin cards render
 
-**Plans:** TBD (estimated 3 plans)
+**Plans:** 0/3 plans complete
 
 Plans:
 - [ ] 05-01: Story page + StatGrid + timeline
@@ -191,7 +191,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 2. Shell | 0/2 | Complete    | 2026-05-01 |
 | 3. Home Page | 0/2 | Complete    | 2026-05-01 |
 | 4. Menu + Content Collection | 0/2 | Complete    | 2026-05-01 |
-| 5. Story, Visit, Depth + Gallery | 0/3 | Not started | - |
+| 5. Story, Visit, Depth + Gallery | 0/3 | Complete    | 2026-05-01 |
 | 6. SEO, A11y, Performance, Deploy | 0/4 | Not started | - |
 | 7. Case Study README | 0/1 | Not started | - |
 
