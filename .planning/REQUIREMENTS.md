@@ -34,11 +34,11 @@ Requirements for the deployable portfolio piece. Each maps to a roadmap phase.
 
 ### Menu page
 
-- [ ] **MENU-01**: `src/content.config.ts` defines a `menu` content collection with a Zod schema (name, description, price, currency, category, image, featured, order)
-- [ ] **MENU-02**: 4–8 menu items added as markdown files in `src/content/menu/` with valid frontmatter that passes the Zod schema at build time
-- [ ] **MENU-03**: `MenuItem.astro` component accepts a collection entry and renders image, name, description, price with currency
-- [ ] **MENU-04**: `src/pages/menu.astro` fetches all items via `getCollection('menu')`, groups by category, renders the full menu
-- [ ] **MENU-05**: Home featured strip refactored to pull from the same collection (`featured: true`), removing hardcoded duplication
+- [x] **MENU-01**: `src/content.config.ts` defines a `menu` content collection with a Zod schema (name, description, price, currency, category, image, featured, order)
+- [x] **MENU-02**: 4–8 menu items added as markdown files in `src/content/menu/` with valid frontmatter that passes the Zod schema at build time
+- [x] **MENU-03**: `MenuItem.astro` component accepts a collection entry and renders image, name, description, price with currency
+- [x] **MENU-04**: `src/pages/menu.astro` fetches all items via `getCollection('menu')`, groups by category, renders the full menu
+- [x] **MENU-05**: Home featured strip refactored to pull from the same collection (`featured: true`), removing hardcoded duplication
 
 ### Story page
 
@@ -171,11 +171,11 @@ Updated during roadmap creation. Each requirement maps to exactly one phase.
 | HOME-02 | Phase 3 | Complete |
 | HOME-03 | Phase 3 | Complete |
 | HOME-04 | Phase 3 | Complete |
-| MENU-01 | Phase 4 | Pending |
-| MENU-02 | Phase 4 | Pending |
-| MENU-03 | Phase 4 | Pending |
-| MENU-04 | Phase 4 | Pending |
-| MENU-05 | Phase 4 | Pending |
+| MENU-01 | Phase 4 | Complete |
+| MENU-02 | Phase 4 | Complete |
+| MENU-03 | Phase 4 | Complete |
+| MENU-04 | Phase 4 | Complete |
+| MENU-05 | Phase 4 | Complete |
 | STORY-01 | Phase 5 | Pending |
 | STORY-02 | Phase 5 | Pending |
 | VISIT-01 | Phase 5 | Pending |

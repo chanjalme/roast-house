@@ -4,6 +4,8 @@
 
 
 
+
+
 # Project State
 
 ## Project Reference
@@ -15,7 +17,7 @@ See: .planning/PROJECT.md (updated 2026-05-02)
 
 ## Current Position
 
-Phase: 4 of 7 (menu + content collection)
+Phase: 5 of 7 (story, visit, depth page + gallery)
 Plan: Not started
 Status: Ready to plan
 Last activity: 2026-05-01
@@ -36,6 +38,7 @@ Progress: [███░░░░░░░] 29% (2 of 7 phases)
 | 1. Scaffold | 2 | ~10 min | ~5 min |
 | 2. Shell | 2 | ~15 min | ~7.5 min |
 | 3 | 0 | - | - |
+| 4 | 0 | - | - |
 
 *Updated after each plan completion*
 
