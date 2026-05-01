@@ -1,9 +1,20 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site.ts";
 ---
-<Layout title="Roast House">
-  <main class="p-12">
-    <h1 class="text-5xl font-bold text-amber-700">Roast House</h1>
-    <p class="mt-4 text-lg text-stone-600">Astro + Tailwind v4 baseline. Phase 2 wires the design tokens.</p>
+<BaseLayout title={site.name} description={site.description}>
+  <main class="mx-auto max-w-[1140px] px-7 py-16">
+    <p class="font-sans text-sm uppercase tracking-[0.16em] text-copper font-semibold mb-4">
+      Phase 2: Shell preview
+    </p>
+    <h1 class="font-serif text-5xl md:text-6xl font-semibold text-espresso leading-tight">
+      Roast House
+    </h1>
+    <p class="mt-4 text-lg text-text-muted max-w-prose">
+      {site.description}
+    </p>
+    <p class="mt-8 text-sm text-coffee">
+      The brand palette, Fraunces serif, and Inter sans are now wired through Tailwind v4 theme tokens. Phase 3 ports the prototype hero in here.
+    </p>
   </main>
-</Layout>
+</BaseLayout>

@@ -1,1 +1,22 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
 @import "tailwindcss";
+
+@theme {
+  --color-bg: #f5ede1;
+  --color-bg-warm: #f0e2cd;
+  --color-paper: #fbf6ee;
+  --color-espresso: #2b1a12;
+  --color-coffee: #4a2e1f;
+  --color-copper: #b86b3a;
+  --color-copper-2: #9c5023;
+  --color-cream: #efddc1;
+  --color-foam: #f9efd9;
+  --color-text: #2a1a12;
+  --color-text-muted: #6a5443;
+
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-card: 1.125rem;
+}
