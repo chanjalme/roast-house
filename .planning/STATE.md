@@ -8,6 +8,8 @@
 
 
 
+
+
 # Project State
 
 ## Project Reference
@@ -19,7 +21,7 @@ See: .planning/PROJECT.md (updated 2026-05-02)
 
 ## Current Position
 
-Phase: 6 of 7 (seo, accessibility, performance, deploy)
+Phase: 7 of 7 (case study readme)
 Plan: Not started
 Status: Ready to plan
 Last activity: 2026-05-01
@@ -42,6 +44,7 @@ Progress: [███░░░░░░░] 29% (2 of 7 phases)
 | 3 | 0 | - | - |
 | 4 | 0 | - | - |
 | 5 | 0 | - | - |
+| 6 | 0 | - | - |
 
 *Updated after each plan completion*
 

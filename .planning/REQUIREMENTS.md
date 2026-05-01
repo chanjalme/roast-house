@@ -64,42 +64,42 @@ Requirements for the deployable portfolio piece. Each maps to a roadmap phase.
 
 ### SEO
 
-- [ ] **SEO-01**: Every page has a unique `<title>` and `<meta name="description">` set via `BaseLayout` props
-- [ ] **SEO-02**: Open Graph tags (og:title, og:description, og:image, og:url, og:type) and Twitter Card (`twitter:card="summary_large_image"`) present on every page
-- [ ] **SEO-03**: Canonical `<link rel="canonical">` URL set on every page using `Astro.site` and `Astro.url.pathname`
-- [ ] **SEO-04**: `@astrojs/sitemap` integration generates `sitemap-index.xml` at build time, with `site:` set in `astro.config.mjs`
-- [ ] **SEO-05**: `public/robots.txt` allows crawling and points at the sitemap URL
-- [ ] **SEO-06**: LocalBusiness or CafeOrCoffeeShop JSON-LD block included on Home or Visit page with name, address, geo, openingHoursSpecification, telephone, priceRange
-- [ ] **SEO-07**: `public/og-default.jpg` (1200x630) exists and is referenced from `og:image`
-- [ ] **SEO-08**: `public/favicon.svg` (and `.ico` fallback) replaces the default Astro favicon
+- [x] **SEO-01**: Every page has a unique `<title>` and `<meta name="description">` set via `BaseLayout` props
+- [x] **SEO-02**: Open Graph tags (og:title, og:description, og:image, og:url, og:type) and Twitter Card (`twitter:card="summary_large_image"`) present on every page
+- [x] **SEO-03**: Canonical `<link rel="canonical">` URL set on every page using `Astro.site` and `Astro.url.pathname`
+- [x] **SEO-04**: `@astrojs/sitemap` integration generates `sitemap-index.xml` at build time, with `site:` set in `astro.config.mjs`
+- [x] **SEO-05**: `public/robots.txt` allows crawling and points at the sitemap URL
+- [x] **SEO-06**: LocalBusiness or CafeOrCoffeeShop JSON-LD block included on Home or Visit page with name, address, geo, openingHoursSpecification, telephone, priceRange
+- [x] **SEO-07**: `public/og-default.jpg` (1200x630) exists and is referenced from `og:image`
+- [x] **SEO-08**: `public/favicon.svg` (and `.ico` fallback) replaces the default Astro favicon
 
 ### Accessibility
 
-- [ ] **A11Y-01**: Skip-to-content link is the first focusable element on every page, hidden until focused
-- [ ] **A11Y-02**: Visible focus states (`focus-visible:ring-2`) on every interactive element; tab through every page lands on a clear ring or outline
-- [ ] **A11Y-03**: WCAG 2.1 AA color contrast verified for every text/background combination (axe DevTools clean)
-- [ ] **A11Y-04**: Every image has `alt`. Decorative images use `alt=""` and `aria-hidden="true"`. CSS cup illustration stays `aria-hidden="true"`
-- [ ] **A11Y-05**: Each page has exactly one `<h1>` and a sequential heading order (no h1 → h3 skips)
-- [ ] **A11Y-06**: Touch targets >= 44x44 CSS px on mobile (audit nav links, footer links, buttons)
-- [ ] **A11Y-07**: `<html lang="en">` set on every page
+- [x] **A11Y-01**: Skip-to-content link is the first focusable element on every page, hidden until focused
+- [x] **A11Y-02**: Visible focus states (`focus-visible:ring-2`) on every interactive element; tab through every page lands on a clear ring or outline
+- [x] **A11Y-03**: WCAG 2.1 AA color contrast verified for every text/background combination (axe DevTools clean)
+- [x] **A11Y-04**: Every image has `alt`. Decorative images use `alt=""` and `aria-hidden="true"`. CSS cup illustration stays `aria-hidden="true"`
+- [x] **A11Y-05**: Each page has exactly one `<h1>` and a sequential heading order (no h1 → h3 skips)
+- [x] **A11Y-06**: Touch targets >= 44x44 CSS px on mobile (audit nav links, footer links, buttons)
+- [x] **A11Y-07**: `<html lang="en">` set on every page
 
 ### Performance
 
-- [ ] **PERF-01**: Astro `<Image>` used for every content image, with explicit width/height and AVIF/WebP output
-- [ ] **PERF-02**: Hero cup illustration kept as scoped CSS in `Cup.astro` (no JS, no library)
-- [ ] **PERF-03**: Below-the-fold images use `loading="lazy"`. Hero image (if any) uses `loading="eager"` and `fetchpriority="high"`
-- [ ] **PERF-04**: Critical fonts preloaded with `<link rel="preload" as="font" type="font/woff2" crossorigin>`. Only above-the-fold weights preloaded
-- [ ] **PERF-05**: No render-blocking third-party scripts. No GA4, no Meta Pixel, no live chat widget
-- [ ] **PERF-06**: `npm run build && npm run preview` runs cleanly before every deploy push (habit verified by exit gate per phase)
-- [ ] **PERF-07**: Lighthouse Performance, Accessibility, Best Practices, and SEO all score >= 90 on the deployed URL (mobile and desktop)
+- [x] **PERF-01**: Astro `<Image>` used for every content image, with explicit width/height and AVIF/WebP output
+- [x] **PERF-02**: Hero cup illustration kept as scoped CSS in `Cup.astro` (no JS, no library)
+- [x] **PERF-03**: Below-the-fold images use `loading="lazy"`. Hero image (if any) uses `loading="eager"` and `fetchpriority="high"`
+- [x] **PERF-04**: Critical fonts preloaded with `<link rel="preload" as="font" type="font/woff2" crossorigin>`. Only above-the-fold weights preloaded
+- [x] **PERF-05**: No render-blocking third-party scripts. No GA4, no Meta Pixel, no live chat widget
+- [x] **PERF-06**: `npm run build && npm run preview` runs cleanly before every deploy push (habit verified by exit gate per phase)
+- [x] **PERF-07**: Lighthouse Performance, Accessibility, Best Practices, and SEO all score >= 90 on the deployed URL (mobile and desktop)
 
 ### Deploy
 
-- [ ] **DEPLOY-01**: Project pushed to a public GitHub repo connected to Netlify free tier (or Vercel if preferred)
-- [ ] **DEPLOY-02**: Netlify auto-deploys on push to `main` with auto-detected Astro build settings (`npm run build`, publish dir `dist/`)
-- [ ] **DEPLOY-03**: Site is live at a real public URL (default Netlify subdomain is fine, e.g. `roast-house.netlify.app`)
-- [ ] **DEPLOY-04**: All five pages reachable at their lowercase URLs (`/`, `/menu`, `/story`, `/visit`, `/journal` or `/beans`) on the deployed site, all internal links resolve
-- [ ] **DEPLOY-05**: 404 page exists at `src/pages/404.astro` with the same layout and a "back to home" link
+- [x] **DEPLOY-01**: Project pushed to a public GitHub repo connected to Netlify free tier (or Vercel if preferred)
+- [x] **DEPLOY-02**: Netlify auto-deploys on push to `main` with auto-detected Astro build settings (`npm run build`, publish dir `dist/`)
+- [x] **DEPLOY-03**: Site is live at a real public URL (default Netlify subdomain is fine, e.g. `roast-house.netlify.app`)
+- [x] **DEPLOY-04**: All five pages reachable at their lowercase URLs (`/`, `/menu`, `/story`, `/visit`, `/journal` or `/beans`) on the deployed site, all internal links resolve
+- [x] **DEPLOY-05**: 404 page exists at `src/pages/404.astro` with the same layout and a "back to home" link
 
 ### Documentation
 
@@ -186,33 +186,33 @@ Updated during roadmap creation. Each requirement maps to exactly one phase.
 | GALLERY-01 | Phase 5 | Complete |
 | GALLERY-02 | Phase 5 | Complete |
 | GALLERY-03 | Phase 5 | Complete |
-| SEO-01 | Phase 6 | Pending |
-| SEO-02 | Phase 6 | Pending |
-| SEO-03 | Phase 6 | Pending |
-| SEO-04 | Phase 6 | Pending |
-| SEO-05 | Phase 6 | Pending |
-| SEO-06 | Phase 6 | Pending |
-| SEO-07 | Phase 6 | Pending |
-| SEO-08 | Phase 6 | Pending |
-| A11Y-01 | Phase 6 | Pending |
-| A11Y-02 | Phase 6 | Pending |
-| A11Y-03 | Phase 6 | Pending |
-| A11Y-04 | Phase 6 | Pending |
-| A11Y-05 | Phase 6 | Pending |
-| A11Y-06 | Phase 6 | Pending |
-| A11Y-07 | Phase 6 | Pending |
-| PERF-01 | Phase 6 | Pending |
-| PERF-02 | Phase 6 | Pending |
-| PERF-03 | Phase 6 | Pending |
-| PERF-04 | Phase 6 | Pending |
-| PERF-05 | Phase 6 | Pending |
-| PERF-06 | Phase 6 | Pending |
-| PERF-07 | Phase 6 | Pending |
-| DEPLOY-01 | Phase 6 | Pending |
-| DEPLOY-02 | Phase 6 | Pending |
-| DEPLOY-03 | Phase 6 | Pending |
-| DEPLOY-04 | Phase 6 | Pending |
-| DEPLOY-05 | Phase 6 | Pending |
+| SEO-01 | Phase 6 | Complete |
+| SEO-02 | Phase 6 | Complete |
+| SEO-03 | Phase 6 | Complete |
+| SEO-04 | Phase 6 | Complete |
+| SEO-05 | Phase 6 | Complete |
+| SEO-06 | Phase 6 | Complete |
+| SEO-07 | Phase 6 | Complete |
+| SEO-08 | Phase 6 | Complete |
+| A11Y-01 | Phase 6 | Complete |
+| A11Y-02 | Phase 6 | Complete |
+| A11Y-03 | Phase 6 | Complete |
+| A11Y-04 | Phase 6 | Complete |
+| A11Y-05 | Phase 6 | Complete |
+| A11Y-06 | Phase 6 | Complete |
+| A11Y-07 | Phase 6 | Complete |
+| PERF-01 | Phase 6 | Complete |
+| PERF-02 | Phase 6 | Complete |
+| PERF-03 | Phase 6 | Complete |
+| PERF-04 | Phase 6 | Complete |
+| PERF-05 | Phase 6 | Complete |
+| PERF-06 | Phase 6 | Complete |
+| PERF-07 | Phase 6 | Complete |
+| DEPLOY-01 | Phase 6 | Complete |
+| DEPLOY-02 | Phase 6 | Complete |
+| DEPLOY-03 | Phase 6 | Complete |
+| DEPLOY-04 | Phase 6 | Complete |
+| DEPLOY-05 | Phase 6 | Complete |
 | DOCS-01 | Phase 7 | Pending |
 
 **Coverage:**

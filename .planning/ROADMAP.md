@@ -11,7 +11,7 @@ Roast House evolves from a single static HTML+CSS prototype into a multi-page, d
 - [x] **Phase 3: Home Page** — Port the prototype's home page sections into Astro components (completed 2026-05-01)
 - [x] **Phase 4: Menu + Content Collection** — Astro content collection for menu items, full menu page, refactor home featured strip (completed 2026-05-01)
 - [x] **Phase 5: Story, Visit, Depth + Gallery** — Story page, Visit page, Journal/Beans page, photo gallery (completed 2026-05-01)
-- [ ] **Phase 6: SEO, A11y, Performance, Deploy** — Per-page meta, JSON-LD, sitemap, accessibility pass, Lighthouse 90+, live URL on Netlify
+- [x] **Phase 6: SEO, A11y, Performance, Deploy** — Per-page meta, JSON-LD, sitemap, accessibility pass, Lighthouse 90+, live URL on Netlify (completed 2026-05-01)
 - [ ] **Phase 7: Case Study README** — README that doubles as a portfolio case study
 
 ## Phase Details
@@ -148,7 +148,7 @@ Plans:
 5. Lighthouse on the deployed URL scores >= 90 in Performance, Accessibility, Best Practices, and SEO on both mobile and desktop emulation
 6. 404 page exists at `/404` with the same layout and a "back to home" link; entering a bad URL on the deployed site renders this page
 
-**Plans:** TBD (estimated 4 plans)
+**Plans:** 0/4 plans complete
 
 Plans:
 - [ ] 06-01: SEO meta + sitemap + robots.txt + favicon + OG image + JSON-LD
@@ -192,7 +192,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 3. Home Page | 0/2 | Complete    | 2026-05-01 |
 | 4. Menu + Content Collection | 0/2 | Complete    | 2026-05-01 |
 | 5. Story, Visit, Depth + Gallery | 0/3 | Complete    | 2026-05-01 |
-| 6. SEO, A11y, Performance, Deploy | 0/4 | Not started | - |
+| 6. SEO, A11y, Performance, Deploy | 0/4 | Complete    | 2026-05-01 |
 | 7. Case Study README | 0/1 | Not started | - |
 
 **Coverage check:**
