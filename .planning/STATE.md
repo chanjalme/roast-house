@@ -62,6 +62,6 @@ None yet. Watch items: Tailwind v3 vs v4 install confusion (Pitfall 1), `node_mo
 
 ## Session Continuity
 
-Last session: 2026-05-02
-Stopped at: Roadmap created. Ready to plan Phase 1.
-Next concrete action: Run `/gsd-plan-phase 1` to generate the detailed task breakdown for Phase 1 (Scaffold).
+Last session: 2026-05-02 (initial GSD setup, ~3 hours)
+Stopped at: Full GSD setup complete (PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, research/, CLAUDE.md, governance scaffold, Obsidian project note). 7 atomic commits in `main`. Ready to plan Phase 1.
+Next concrete action: From inside `~/sites/coffee-shop/`, run `/gsd-resume-work` then `/gsd-plan-phase 1` to break Phase 1 (Scaffold) into atomic tasks. Then `/gsd-execute-phase 1` to scaffold the Astro project.
