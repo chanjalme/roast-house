@@ -12,7 +12,7 @@ Roast House evolves from a single static HTML+CSS prototype into a multi-page, d
 - [x] **Phase 4: Menu + Content Collection** — Astro content collection for menu items, full menu page, refactor home featured strip (completed 2026-05-01)
 - [x] **Phase 5: Story, Visit, Depth + Gallery** — Story page, Visit page, Journal/Beans page, photo gallery (completed 2026-05-01)
 - [x] **Phase 6: SEO, A11y, Performance, Deploy** — Per-page meta, JSON-LD, sitemap, accessibility pass, Lighthouse 90+, live URL on Netlify (completed 2026-05-01)
-- [ ] **Phase 7: Case Study README** — README that doubles as a portfolio case study
+- [x] **Phase 7: Case Study README** — README that doubles as a portfolio case study (completed 2026-05-01)
 
 ## Phase Details
 
@@ -173,7 +173,7 @@ Plans:
 4. Unsplash photo attributions are listed in a credits section
 5. Final commit pushed; final auto-deploy succeeds; site reflects all README-referenced content
 
-**Plans:** TBD (estimated 1 plan)
+**Plans:** 0/1 plans complete
 
 Plans:
 - [ ] 07-01: README case study + screenshots + final polish + final deploy
@@ -193,7 +193,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 4. Menu + Content Collection | 0/2 | Complete    | 2026-05-01 |
 | 5. Story, Visit, Depth + Gallery | 0/3 | Complete    | 2026-05-01 |
 | 6. SEO, A11y, Performance, Deploy | 0/4 | Complete    | 2026-05-01 |
-| 7. Case Study README | 0/1 | Not started | - |
+| 7. Case Study README | 0/1 | Complete    | 2026-05-01 |
 
 **Coverage check:**
 - v1 requirements: 57 total

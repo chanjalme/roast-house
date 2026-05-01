@@ -103,7 +103,7 @@ Requirements for the deployable portfolio piece. Each maps to a roadmap phase.
 
 ### Documentation
 
-- [ ] **DOCS-01**: README.md doubles as a case study: site description, live URL, tech stack, screenshots (mobile + desktop), Lighthouse scores, what was built, what was learned, image attribution
+- [x] **DOCS-01**: README.md doubles as a case study: site description, live URL, tech stack, screenshots (mobile + desktop), Lighthouse scores, what was built, what was learned, image attribution
 
 ## v2 Requirements (deferred to a later milestone)
 
@@ -213,7 +213,7 @@ Updated during roadmap creation. Each requirement maps to exactly one phase.
 | DEPLOY-03 | Phase 6 | Complete |
 | DEPLOY-04 | Phase 6 | Complete |
 | DEPLOY-05 | Phase 6 | Complete |
-| DOCS-01 | Phase 7 | Pending |
+| DOCS-01 | Phase 7 | Complete |
 
 **Coverage:**
 - v1 requirements: 57 total
