@@ -39,6 +39,12 @@ const canonical = Astro.site
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="bg-bg text-text font-sans antialiased min-h-screen flex flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-espresso focus:text-foam focus:font-semibold focus:text-sm focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-copper"
+    >
+      Skip to content
+    </a>
     <Header />
     <main id="main" class="flex-1">
       <slot />

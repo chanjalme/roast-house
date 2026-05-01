@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Page not found" description="The page you're looking for doesn't exist. Let's get you back home.">
+  <section class="px-7 mx-auto max-w-[760px] py-24 md:py-32 text-center" data-reveal>
+    <p class="font-sans text-xs uppercase tracking-[0.18em] text-copper font-semibold m-0 mb-4">
+      404 · Lost in the back room
+    </p>
+    <h1 class="font-serif text-5xl md:text-7xl font-semibold text-espresso leading-[1.05] m-0 mb-6">
+      We couldn't find that page.
+    </h1>
+    <p class="text-text-muted text-lg leading-relaxed m-0 mb-10 max-w-[540px] mx-auto">
+      Maybe the URL got the wrong order. Maybe we moved the menu. Either way, the espresso machine is still on.
+    </p>
+    <div class="flex items-center justify-center gap-4 flex-wrap">
+      <a
+        href="/"
+        class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-espresso text-foam font-semibold text-sm transition-all duration-300 hover:bg-coffee hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+      >
+        Back to home
+      </a>
+      <a
+        href="/menu"
+        class="inline-flex items-center justify-center px-2 py-3.5 text-copper font-semibold text-sm hover:text-copper-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded-sm"
+      >
+        See the menu →
+      </a>
+    </div>
+  </section>
+</BaseLayout>
