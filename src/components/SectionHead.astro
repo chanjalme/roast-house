@@ -1,0 +1,28 @@
+---
+interface Props {
+  kicker?: string;
+  title: string;
+  lede?: string;
+  align?: "center" | "left";
+}
+
+const { kicker, title, lede, align = "center" } = Astro.props;
+const wrapperClass = align === "center"
+  ? "mx-auto max-w-[640px] text-center"
+  : "max-w-[640px] text-left";
+---
+<div class:list={[wrapperClass, "mb-14"]}>
+  {kicker && (
+    <p class="font-sans text-xs uppercase tracking-[0.18em] text-copper font-semibold mb-3.5">
+      {kicker}
+    </p>
+  )}
+  <h2 class="font-serif text-3xl md:text-5xl font-semibold text-espresso leading-[1.05] tracking-tight m-0">
+    {title}
+  </h2>
+  {lede && (
+    <p class="mt-4 text-text-muted text-lg m-0">
+      {lede}
+    </p>
+  )}
+</div>

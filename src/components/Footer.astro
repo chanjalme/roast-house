@@ -1,0 +1,35 @@
+---
+import { site, social } from "../data/site.ts";
+---
+<footer class="mt-24 border-t border-espresso/10 bg-paper">
+  <div class="mx-auto max-w-[1140px] px-7 py-8 flex items-center justify-between gap-8 flex-wrap">
+    <a
+      href="/"
+      class="flex items-center gap-2.5 font-serif font-extrabold text-espresso text-base"
+      aria-label={`${site.name} home`}
+    >
+      <span
+        class="grid place-items-center w-7 h-7 rounded-full bg-espresso text-foam text-xs"
+        aria-hidden="true"
+      >☕</span>
+      <span>{site.name}</span>
+    </a>
+
+    <p class="text-text-muted text-xs m-0">{site.copyright}</p>
+
+    <ul class="flex gap-5 text-sm text-coffee m-0 p-0 list-none">
+      {social.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="transition-colors hover:text-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded-sm px-1 py-1 -mx-1 -my-1"
+            target={link.href.startsWith("http") ? "_blank" : undefined}
+            rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>

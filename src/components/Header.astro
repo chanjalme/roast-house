@@ -1,0 +1,80 @@
+---
+import { navLinks, cta } from "../data/nav.ts";
+import { site } from "../data/site.ts";
+
+const currentPath = Astro.url.pathname;
+---
+<header class="border-b border-espresso/10 bg-bg/80 backdrop-blur-sm sticky top-0 z-30">
+  <div class="mx-auto max-w-[1140px] px-7 py-5 flex items-center gap-7">
+    <a
+      href="/"
+      class="flex items-center gap-2.5 font-serif font-extrabold text-espresso text-xl"
+      aria-label={`${site.name} home`}
+    >
+      <span
+        class="grid place-items-center w-9 h-9 rounded-full bg-espresso text-foam text-base"
+        aria-hidden="true"
+      >☕</span>
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="hidden md:flex ml-auto gap-7 text-sm font-medium text-coffee" aria-label="Primary">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            "transition-colors hover:text-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded-sm px-1 py-1 -mx-1 -my-1",
+            currentPath === link.href && "text-espresso",
+          ]}
+          aria-current={currentPath === link.href ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href={cta.href}
+      class="hidden md:inline-flex ml-2 items-center justify-center px-5 py-3 rounded-full bg-espresso text-foam font-semibold text-sm transition-colors hover:bg-coffee focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+    >
+      {cta.label}
+    </a>
+
+    <details class="md:hidden ml-auto group">
+      <summary
+        class="list-none cursor-pointer p-2.5 -m-2.5 rounded-md text-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+        aria-label="Toggle navigation"
+      >
+        <span class="block w-6 h-0.5 bg-espresso mb-1.5"></span>
+        <span class="block w-6 h-0.5 bg-espresso mb-1.5"></span>
+        <span class="block w-6 h-0.5 bg-espresso"></span>
+      </summary>
+      <div class="absolute inset-x-0 top-full bg-paper border-b border-espresso/10 shadow-md">
+        <ul class="mx-auto max-w-[1140px] px-7 py-5 grid gap-3 text-base text-coffee">
+          {navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  "block py-2 transition-colors hover:text-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded-sm",
+                  currentPath === link.href && "text-espresso font-medium",
+                ]}
+                aria-current={currentPath === link.href ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href={cta.href}
+              class="inline-flex mt-2 items-center justify-center px-5 py-3 rounded-full bg-espresso text-foam font-semibold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+            >
+              {cta.label}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>
