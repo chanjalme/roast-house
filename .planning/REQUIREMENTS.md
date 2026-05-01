@@ -1,0 +1,225 @@
+# Requirements: Roast House
+
+**Defined:** 2026-05-02
+**Core Value:** A live, deployed Roast House site that demonstrates clean, modern, accessible web design and gives the builder hands-on Astro + Tailwind fluency.
+
+## v1 Requirements
+
+Requirements for the deployable portfolio piece. Each maps to a roadmap phase.
+
+### Setup
+
+- [ ] **SETUP-01**: Astro 5 project scaffolded inside `~/sites/coffee-shop/` with TypeScript strict mode and dependencies installed
+- [ ] **SETUP-02**: Existing prototype `index.html` and `styles.css` moved to `archive/` (not deleted) as the visual + content reference
+- [ ] **SETUP-03**: Tailwind CSS v4 wired via `@tailwindcss/vite` plugin in `astro.config.mjs`, with `@import "tailwindcss";` in `src/styles/global.css`
+- [ ] **SETUP-04**: A test Tailwind utility (`bg-red-500` or similar) renders correctly on `npm run dev` and persists through `npm run build && npm run preview`
+- [ ] **SETUP-05**: `.gitignore` includes `node_modules/`, `dist/`, `.astro/`, `.env`, `.DS_Store`, `*.log`, and the first commit excludes `node_modules/`
+- [ ] **SETUP-06**: Self-hosted fonts installed via `@fontsource-variable/fraunces` and `@fontsource-variable/inter`
+
+### Shell (layout + design tokens)
+
+- [ ] **SHELL-01**: Single `src/layouts/BaseLayout.astro` exists with `<html>`, `<head>`, font preload links, global CSS import, `<Header />`, `<slot />`, `<Footer />`. Props: `title`, `description`, optional `ogImage`
+- [ ] **SHELL-02**: `src/styles/global.css` declares brand `@theme` tokens ported from prototype palette (espresso, coffee, copper, copper-2, cream, foam, paper, bg, bg-warm, text, text-muted) and font stacks (`--font-serif`, `--font-sans`)
+- [ ] **SHELL-03**: `Header.astro` renders the brand mark, navigation links to all 5 pages, and a "Find us" CTA. Mobile menu pattern (disclosure or vanilla JS toggle) keyboard-accessible at <=480px width
+- [ ] **SHELL-04**: `Footer.astro` renders brand, copyright, social links, repeated address. Footer links use real placeholder URLs or are removed (no `href="#"`)
+- [ ] **SHELL-05**: `SectionHead.astro` reusable component (kicker + h2 + lede) used wherever the editorial section pattern repeats
+- [ ] **SHELL-06**: `src/data/site.ts`, `src/data/nav.ts`, `src/data/hours.ts` exported as the single source of truth for site name/tagline/contact, navigation, and hours
+
+### Home page
+
+- [ ] **HOME-01**: `src/pages/index.astro` renders hero (brand, tagline, primary "See the menu" + secondary "Get directions" CTAs, hand-drawn cup motif), value-prop strip, featured menu (3 items), story teaser, press pull-quote, visit teaser
+- [ ] **HOME-02**: `Hero.astro`, `Cup.astro`, `QuoteBlock.astro`, `StatGrid.astro` components built and used appropriately
+- [ ] **HOME-03**: Home page visually matches the prototype's design at 320px, 768px, and 1024px viewports (port, not redesign)
+- [ ] **HOME-04**: Steam animation on the hero cup wrapped in `motion-safe:` so `prefers-reduced-motion: reduce` users do not see it
+
+### Menu page
+
+- [ ] **MENU-01**: `src/content.config.ts` defines a `menu` content collection with a Zod schema (name, description, price, currency, category, image, featured, order)
+- [ ] **MENU-02**: 4–8 menu items added as markdown files in `src/content/menu/` with valid frontmatter that passes the Zod schema at build time
+- [ ] **MENU-03**: `MenuItem.astro` component accepts a collection entry and renders image, name, description, price with currency
+- [ ] **MENU-04**: `src/pages/menu.astro` fetches all items via `getCollection('menu')`, groups by category, renders the full menu
+- [ ] **MENU-05**: Home featured strip refactored to pull from the same collection (`featured: true`), removing hardcoded duplication
+
+### Story page
+
+- [ ] **STORY-01**: `src/pages/story.astro` renders origin narrative ported from prototype, stat block (`StatGrid`), and a 4–6 milestone timeline of fictional events
+- [ ] **STORY-02**: Story page reuses `SectionHead.astro` and the editorial pattern set in shell phase
+
+### Visit page
+
+- [ ] **VISIT-01**: `src/pages/visit.astro` renders address, hours table by day, "Get directions" button wired to `https://www.google.com/maps/dir/?api=1&destination=...`, tap-to-call `tel:` link, tap-to-email `mailto:` link
+- [ ] **VISIT-02**: `VisitCard.astro` reusable component encapsulates address + hours + contact
+- [ ] **VISIT-03**: Static map image or styled placeholder displayed (no live Google Maps iframe)
+
+### Depth page (Journal recommended; Beans alternative)
+
+- [ ] **DEPTH-01**: Fifth page exists at `/journal` (recommended) or `/beans`, linked from header navigation
+- [ ] **DEPTH-02**: If Journal: index page `journal/index.astro` lists 2–4 markdown posts (title, date, excerpt). Per-post pages render at `journal/[slug].astro` via dynamic route. `journal` content collection with Zod schema. If Beans: 3–5 origin cards (region, altitude, varietal, process, tasting notes, fictional farmer/co-op)
+
+### Photo gallery
+
+- [ ] **GALLERY-01**: `Gallery.astro` component renders a 3–6 photo grid using Astro's `<Image>` component, with explicit width/height to prevent CLS
+- [ ] **GALLERY-02**: 3–6 photos sourced from Unsplash, downloaded into `src/assets/`, attributed in alt text or a captions block (and in the README)
+- [ ] **GALLERY-03**: Gallery placed on either the Visit page or the Story page (single placement, not duplicated)
+
+### SEO
+
+- [ ] **SEO-01**: Every page has a unique `<title>` and `<meta name="description">` set via `BaseLayout` props
+- [ ] **SEO-02**: Open Graph tags (og:title, og:description, og:image, og:url, og:type) and Twitter Card (`twitter:card="summary_large_image"`) present on every page
+- [ ] **SEO-03**: Canonical `<link rel="canonical">` URL set on every page using `Astro.site` and `Astro.url.pathname`
+- [ ] **SEO-04**: `@astrojs/sitemap` integration generates `sitemap-index.xml` at build time, with `site:` set in `astro.config.mjs`
+- [ ] **SEO-05**: `public/robots.txt` allows crawling and points at the sitemap URL
+- [ ] **SEO-06**: LocalBusiness or CafeOrCoffeeShop JSON-LD block included on Home or Visit page with name, address, geo, openingHoursSpecification, telephone, priceRange
+- [ ] **SEO-07**: `public/og-default.jpg` (1200x630) exists and is referenced from `og:image`
+- [ ] **SEO-08**: `public/favicon.svg` (and `.ico` fallback) replaces the default Astro favicon
+
+### Accessibility
+
+- [ ] **A11Y-01**: Skip-to-content link is the first focusable element on every page, hidden until focused
+- [ ] **A11Y-02**: Visible focus states (`focus-visible:ring-2`) on every interactive element; tab through every page lands on a clear ring or outline
+- [ ] **A11Y-03**: WCAG 2.1 AA color contrast verified for every text/background combination (axe DevTools clean)
+- [ ] **A11Y-04**: Every image has `alt`. Decorative images use `alt=""` and `aria-hidden="true"`. CSS cup illustration stays `aria-hidden="true"`
+- [ ] **A11Y-05**: Each page has exactly one `<h1>` and a sequential heading order (no h1 → h3 skips)
+- [ ] **A11Y-06**: Touch targets >= 44x44 CSS px on mobile (audit nav links, footer links, buttons)
+- [ ] **A11Y-07**: `<html lang="en">` set on every page
+
+### Performance
+
+- [ ] **PERF-01**: Astro `<Image>` used for every content image, with explicit width/height and AVIF/WebP output
+- [ ] **PERF-02**: Hero cup illustration kept as scoped CSS in `Cup.astro` (no JS, no library)
+- [ ] **PERF-03**: Below-the-fold images use `loading="lazy"`. Hero image (if any) uses `loading="eager"` and `fetchpriority="high"`
+- [ ] **PERF-04**: Critical fonts preloaded with `<link rel="preload" as="font" type="font/woff2" crossorigin>`. Only above-the-fold weights preloaded
+- [ ] **PERF-05**: No render-blocking third-party scripts. No GA4, no Meta Pixel, no live chat widget
+- [ ] **PERF-06**: `npm run build && npm run preview` runs cleanly before every deploy push (habit verified by exit gate per phase)
+- [ ] **PERF-07**: Lighthouse Performance, Accessibility, Best Practices, and SEO all score >= 90 on the deployed URL (mobile and desktop)
+
+### Deploy
+
+- [ ] **DEPLOY-01**: Project pushed to a public GitHub repo connected to Netlify free tier (or Vercel if preferred)
+- [ ] **DEPLOY-02**: Netlify auto-deploys on push to `main` with auto-detected Astro build settings (`npm run build`, publish dir `dist/`)
+- [ ] **DEPLOY-03**: Site is live at a real public URL (default Netlify subdomain is fine, e.g. `roast-house.netlify.app`)
+- [ ] **DEPLOY-04**: All five pages reachable at their lowercase URLs (`/`, `/menu`, `/story`, `/visit`, `/journal` or `/beans`) on the deployed site, all internal links resolve
+- [ ] **DEPLOY-05**: 404 page exists at `src/pages/404.astro` with the same layout and a "back to home" link
+
+### Documentation
+
+- [ ] **DOCS-01**: README.md doubles as a case study: site description, live URL, tech stack, screenshots (mobile + desktop), Lighthouse scores, what was built, what was learned, image attribution
+
+## v2 Requirements (deferred to a later milestone)
+
+### Polish features
+
+- **POLISH-01**: "Open now" computed indicator (small JS island, reads from `src/data/hours.ts`, UTC+8)
+- **POLISH-02**: Per-page Open Graph images (5 hand-authored or build-time generated via `satori`)
+- **POLISH-03**: Print stylesheet for the menu (`@media print`)
+- **POLISH-04**: BreadcrumbList JSON-LD on Beans/Journal post pages
+- **POLISH-05**: Allergen / dietary tags (V, VG, GF) on menu items
+- **POLISH-06**: Holiday hours note on Visit page
+- **POLISH-07**: If Journal: RSS feed via `@astrojs/rss` and Article JSON-LD per post
+- **POLISH-08**: If Beans: per-bean Open Graph images and Product/Article JSON-LD
+- **POLISH-09**: `astro-icon` integration to replace strip emoji glyphs with Lucide SVGs
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Real online ordering / cart / checkout | Shop is fictional; PROJECT.md out of scope. Adds backend, auth, payments. |
+| Real reservation / booking system | Same. |
+| User accounts, login, authentication | No backend; biggest scope-explosion risk. |
+| Live chat widget (Intercom, Tawk.to, Drift) | Third-party JS hurts Lighthouse Performance. |
+| Real newsletter signup with provider | PROJECT.md out of scope. Skipped or rendered as a non-functional demo. |
+| Comments on Journal posts | Spam, moderation, backend. |
+| Site search | A 5-page site does not need it. |
+| Internationalization (English + Tagalog) | PROJECT.md out of scope. Doubles content work. |
+| Custom CMS or admin panel | Fictional shop has no owner. |
+| Live Google Maps iframe with API key | ~300 KB of JS, leaks user IP, needs billing on the API key, tanks Lighthouse. |
+| Cookie consent banner | Site sets no cookies (no analytics, no third-party JS), so no banner needed. |
+| GA4, Meta Pixel | Cookies trigger banner requirement; Lighthouse Best Practices penalty. |
+| Animation libraries (GSAP, Framer Motion, AOS, Lenis) | PROJECT.md out of scope. Tailwind utilities + CSS keyframes cover the steam motion. |
+| Hero video background | Heavy bytes, hurts Performance and battery, often inaccessible. |
+| Parallax scrolling | Janky on mobile, hostile to reduced-motion users. |
+| Carousel / hero slider | Universally low engagement, bad accessibility. |
+| Pop-up modal on first visit | Hostile UX, bad Lighthouse. |
+| Instagram feed embed widget | Heavy iframe, breaks when account changes, leaks user data. |
+| Multi-currency pricing | Tourist reflex; fictional prices in PHP only. |
+| Online gift card purchase | No payments. |
+| Job application form with file upload | Form handling, file upload, backend, spam. |
+| Custom domain | PROJECT.md out of scope; default Netlify subdomain is fine. |
+| React, Vue, Svelte islands | PROJECT.md constraint: no JS framework beyond Astro components unless required. |
+| Dark mode | Warm palette is low-contrast; would be a redesign. |
+| `@astrojs/tailwind` (legacy integration) | Targets Tailwind v3. Use `@tailwindcss/vite` instead. |
+
+## Traceability
+
+Updated during roadmap creation. Each requirement maps to exactly one phase.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| SETUP-01 | Phase 1 | Pending |
+| SETUP-02 | Phase 1 | Pending |
+| SETUP-03 | Phase 1 | Pending |
+| SETUP-04 | Phase 1 | Pending |
+| SETUP-05 | Phase 1 | Pending |
+| SETUP-06 | Phase 1 | Pending |
+| SHELL-01 | Phase 2 | Pending |
+| SHELL-02 | Phase 2 | Pending |
+| SHELL-03 | Phase 2 | Pending |
+| SHELL-04 | Phase 2 | Pending |
+| SHELL-05 | Phase 2 | Pending |
+| SHELL-06 | Phase 2 | Pending |
+| HOME-01 | Phase 3 | Pending |
+| HOME-02 | Phase 3 | Pending |
+| HOME-03 | Phase 3 | Pending |
+| HOME-04 | Phase 3 | Pending |
+| MENU-01 | Phase 4 | Pending |
+| MENU-02 | Phase 4 | Pending |
+| MENU-03 | Phase 4 | Pending |
+| MENU-04 | Phase 4 | Pending |
+| MENU-05 | Phase 4 | Pending |
+| STORY-01 | Phase 5 | Pending |
+| STORY-02 | Phase 5 | Pending |
+| VISIT-01 | Phase 5 | Pending |
+| VISIT-02 | Phase 5 | Pending |
+| VISIT-03 | Phase 5 | Pending |
+| DEPTH-01 | Phase 5 | Pending |
+| DEPTH-02 | Phase 5 | Pending |
+| GALLERY-01 | Phase 5 | Pending |
+| GALLERY-02 | Phase 5 | Pending |
+| GALLERY-03 | Phase 5 | Pending |
+| SEO-01 | Phase 6 | Pending |
+| SEO-02 | Phase 6 | Pending |
+| SEO-03 | Phase 6 | Pending |
+| SEO-04 | Phase 6 | Pending |
+| SEO-05 | Phase 6 | Pending |
+| SEO-06 | Phase 6 | Pending |
+| SEO-07 | Phase 6 | Pending |
+| SEO-08 | Phase 6 | Pending |
+| A11Y-01 | Phase 6 | Pending |
+| A11Y-02 | Phase 6 | Pending |
+| A11Y-03 | Phase 6 | Pending |
+| A11Y-04 | Phase 6 | Pending |
+| A11Y-05 | Phase 6 | Pending |
+| A11Y-06 | Phase 6 | Pending |
+| A11Y-07 | Phase 6 | Pending |
+| PERF-01 | Phase 6 | Pending |
+| PERF-02 | Phase 6 | Pending |
+| PERF-03 | Phase 6 | Pending |
+| PERF-04 | Phase 6 | Pending |
+| PERF-05 | Phase 6 | Pending |
+| PERF-06 | Phase 6 | Pending |
+| PERF-07 | Phase 6 | Pending |
+| DEPLOY-01 | Phase 6 | Pending |
+| DEPLOY-02 | Phase 6 | Pending |
+| DEPLOY-03 | Phase 6 | Pending |
+| DEPLOY-04 | Phase 6 | Pending |
+| DEPLOY-05 | Phase 6 | Pending |
+| DOCS-01 | Phase 7 | Pending |
+
+**Coverage:**
+- v1 requirements: 57 total
+- Mapped to phases: 57
+- Unmapped: 0
+
+---
+*Requirements defined: 2026-05-02*
+*Last updated: 2026-05-02 after initial definition*
