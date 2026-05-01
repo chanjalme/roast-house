@@ -16,4 +16,15 @@ const menu = defineCollection({
     }),
 });
 
-export const collections = { menu };
+const journal = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/journal" }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    excerpt: z.string(),
+    author: z.string().default("Roast House"),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { menu, journal };

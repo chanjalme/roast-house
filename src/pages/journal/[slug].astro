@@ -1,0 +1,67 @@
+---
+import { getCollection, render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection("journal");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+<BaseLayout title={post.data.title} description={post.data.excerpt}>
+  <article class="px-7 mx-auto max-w-[760px] py-16 md:py-20" data-reveal>
+    <a
+      href="/journal"
+      class="inline-flex items-center gap-1.5 text-copper font-semibold text-sm mb-8 hover:text-copper-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded-sm"
+    >
+      ← Back to Journal
+    </a>
+
+    <p class="font-sans text-xs uppercase tracking-[0.18em] text-copper font-semibold m-0 mb-4">
+      {dateFormatter.format(post.data.date)} · by {post.data.author}
+    </p>
+
+    <h1 class="font-serif text-4xl md:text-5xl font-semibold text-espresso leading-[1.05] tracking-tight m-0 mb-6">
+      {post.data.title}
+    </h1>
+
+    <p class="text-text-muted text-xl leading-relaxed m-0 mb-10 max-w-[640px]">
+      {post.data.excerpt}
+    </p>
+
+    <div class="prose-body text-coffee text-[18px] leading-[1.8]">
+      <Content />
+    </div>
+
+    {post.data.tags.length > 0 && (
+      <ul class="mt-12 pt-8 border-t border-espresso/10 list-none p-0 m-0 flex flex-wrap gap-2">
+        {post.data.tags.map((tag) => (
+          <li class="inline-flex items-center px-3 py-1 rounded-full bg-paper border border-espresso/10 text-text-muted text-xs uppercase tracking-wider font-semibold">
+            #{tag}
+          </li>
+        ))}
+      </ul>
+    )}
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .prose-body p {
+    margin: 0 0 1.4em 0;
+  }
+  .prose-body p:last-child {
+    margin-bottom: 0;
+  }
+</style>
