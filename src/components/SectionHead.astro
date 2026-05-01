@@ -4,9 +4,10 @@ interface Props {
   title: string;
   lede?: string;
   align?: "center" | "left";
+  as?: "h1" | "h2";
 }
 
-const { kicker, title, lede, align = "center" } = Astro.props;
+const { kicker, title, lede, align = "center", as: Heading = "h2" } = Astro.props;
 const wrapperClass = align === "center"
   ? "mx-auto max-w-[640px] text-center"
   : "max-w-[640px] text-left";
@@ -17,9 +18,9 @@ const wrapperClass = align === "center"
       {kicker}
     </p>
   )}
-  <h2 class="font-serif text-3xl md:text-5xl font-semibold text-espresso leading-[1.05] tracking-tight m-0">
+  <Heading class="font-serif text-3xl md:text-5xl font-semibold text-espresso leading-[1.05] tracking-tight m-0">
     {title}
-  </h2>
+  </Heading>
   {lede && (
     <p class="mt-4 text-text-muted text-lg m-0">
       {lede}

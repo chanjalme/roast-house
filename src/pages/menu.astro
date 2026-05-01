@@ -1,0 +1,82 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHead from "../components/SectionHead.astro";
+import MenuItem from "../components/MenuItem.astro";
+import { site } from "../data/site.ts";
+
+const allItems = await getCollection("menu");
+
+const categoryOrder = ["brew", "pastry"] as const;
+const categoryLabels: Record<typeof categoryOrder[number], string> = {
+  brew: "Brews",
+  pastry: "Pastries",
+};
+
+const grouped = categoryOrder.map((cat) => ({
+  category: cat,
+  label: categoryLabels[cat],
+  items: allItems
+    .filter((entry) => entry.data.category === cat)
+    .sort((a, b) => a.data.order - b.data.order),
+}));
+
+const credits = [
+  { name: "espresso", url: "https://unsplash.com/photos/photo-1510707577719-ae7c14805e3a" },
+  { name: "cortado", url: "https://unsplash.com/photos/photo-1485808191679-5f86510681a2" },
+  { name: "pour-over", url: "https://unsplash.com/photos/photo-1495474472287-4d71bcdd2085" },
+  { name: "flat white", url: "https://unsplash.com/photos/photo-1517701604599-bb29b565090c" },
+  { name: "almond croissant", url: "https://unsplash.com/photos/photo-1555507036-ab1f4038808a" },
+  { name: "banana bread", url: "https://unsplash.com/photos/photo-1568571780765-9276ac8b75a2" },
+];
+---
+<BaseLayout
+  title={`Menu · ${site.name}`}
+  description="A short menu, done right. Single-origin espresso, hand-pulled brews, and pastries baked at 5am."
+>
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-[1140px] px-7">
+      <SectionHead
+        as="h1"
+        kicker="Our menu"
+        title="Hand-picked, hand-pulled."
+        lede="A short menu, done right. Rotating seasonally with our roaster's pick of the month."
+        align="center"
+      />
+
+      {grouped.map((group) => (
+        <div class="mt-14 first:mt-10">
+          <h2 class="font-serif text-2xl md:text-3xl font-semibold text-espresso m-0 mb-6 border-b border-espresso/10 pb-3">
+            {group.label}
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {group.items.map((entry) => <MenuItem entry={entry} />)}
+          </div>
+        </div>
+      ))}
+
+      <section class="mt-20 pt-10 border-t border-espresso/10">
+        <h2 class="font-sans text-xs uppercase tracking-[0.18em] text-copper font-semibold m-0 mb-3">
+          Image credits
+        </h2>
+        <p class="text-text-muted text-sm leading-relaxed max-w-prose m-0 mb-3">
+          Menu photographs from Unsplash, used under the Unsplash License.
+        </p>
+        <ul class="text-text-muted text-sm leading-relaxed list-none p-0 m-0">
+          {credits.map((credit) => (
+            <li class="m-0">
+              <a
+                href={credit.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-coffee underline underline-offset-2 hover:text-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded-sm"
+              >
+                {credit.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
