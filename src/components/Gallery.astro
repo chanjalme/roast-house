@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Photo {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  creditUrl?: string;
+}
+
+interface Props {
+  photos: Photo[];
+  attribution?: string;
+}
+
+const { photos, attribution } = Astro.props;
+---
+<figure class="m-0">
+  <div class="grid grid-cols-2 gap-3 md:gap-4" data-reveal-stagger>
+    {photos.map((photo) => (
+      <div class="group relative overflow-hidden rounded-card">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          width={600}
+          height={450}
+          loading="lazy"
+          decoding="async"
+          class="w-full h-[180px] md:h-[280px] object-cover block transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+        {photo.caption && (
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/85 to-transparent text-foam text-xs font-medium px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            {photo.caption}
+          </figcaption>
+        )}
+      </div>
+    ))}
+  </div>
+  {attribution && (
+    <figcaption class="mt-4 text-text-muted text-xs leading-relaxed">
+      {attribution}
+    </figcaption>
+  )}
+</figure>

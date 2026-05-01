@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHead from "../components/SectionHead.astro";
+import StatGrid from "../components/StatGrid.astro";
+import QuoteBlock from "../components/QuoteBlock.astro";
+import Timeline from "../components/Timeline.astro";
+import Gallery from "../components/Gallery.astro";
+import { milestones } from "../data/story.ts";
+import { site } from "../data/site.ts";
+
+import roastery from "../assets/gallery/roastery.jpg";
+import beans from "../assets/gallery/beans.jpg";
+import barista from "../assets/gallery/barista.jpg";
+import latte from "../assets/gallery/latte.jpg";
+
+const stats = [
+  { value: "11", label: "years" },
+  { value: "34", label: "farms partnered" },
+  { value: "1.2M", label: "cups poured" },
+];
+
+const galleryPhotos = [
+  { src: roastery, alt: "The Roast House café interior, warm wood and copper", caption: "The shop floor" },
+  { src: beans, alt: "A close-up of green and roasted coffee beans on a tray", caption: "Single-origin beans" },
+  { src: barista, alt: "A barista pulling an espresso shot on the La Marzocco", caption: "Pulling a shot" },
+  { src: latte, alt: "A latte with rosetta art in a ceramic cup", caption: "Latte art, by hand" },
+];
+---
+<BaseLayout title="Our story" description="Eleven years of slow coffee, direct-trade beans, and shots pulled by hand. The Roast House story.">
+  <section class="py-16 md:py-20 px-7 mx-auto max-w-[820px] text-center" data-reveal>
+    <SectionHead
+      as="h1"
+      kicker="Our story"
+      title="Eleven years of getting it right."
+      lede="A neighborhood roastery, built on direct relationships with growers and a stubborn refusal to rush a shot."
+      align="center"
+    />
+  </section>
+
+  <section class="px-7 mx-auto max-w-[760px] pb-10" data-reveal>
+    <p class="text-text-muted text-[18px] leading-[1.7] m-0 mb-5">
+      Roast House started in 2014 as a corner kiosk in Poblacion. One machine, two folding chairs, and a single grinder we hauled in from a closing shop in Cubao. The first month we sold espresso for forty pesos and lost money on every cup. The second month we started buying beans from a small farm outside Sagada and the math finally made sense.
+    </p>
+    <p class="text-text-muted text-[18px] leading-[1.7] m-0 mb-5">
+      Today we work directly with thirty-four farms across the Cordilleras and Mt. Apo, roast every bean we serve in-house, and still pull every shot by hand. We don't chase trends. We rotate the menu seasonally because the harvest changes, not because the calendar does.
+    </p>
+    <p class="text-text-muted text-[18px] leading-[1.7] m-0">
+      The shop fits forty people on a busy Saturday and almost nobody on a Tuesday morning. Both feel right. Come find your seat.
+    </p>
+  </section>
+
+  <section class="py-12" data-reveal>
+    <div class="mx-auto max-w-[1140px] px-7">
+      <StatGrid stats={stats} />
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 border-t border-espresso/10" data-reveal>
+    <div class="mx-auto max-w-[1140px] px-7">
+      <SectionHead
+        kicker="Milestones"
+        title="How we got here."
+        align="center"
+      />
+      <Timeline milestones={milestones} />
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 border-t border-espresso/10" data-reveal>
+    <div class="mx-auto max-w-[1140px] px-7">
+      <SectionHead
+        kicker="The shop"
+        title="Where it all happens."
+        align="center"
+      />
+      <Gallery
+        photos={galleryPhotos}
+        attribution="Photographs from Unsplash, used under the Unsplash License. Hover any image for a caption."
+      />
+    </div>
+  </section>
+
+  <QuoteBlock
+    quote="They don't talk much about themselves. The cup talks for them."
+    attribution="— Slow Roasters Quarterly"
+  />
+</BaseLayout>
