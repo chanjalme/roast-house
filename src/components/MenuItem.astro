@@ -1,31 +1,30 @@
 ---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
 interface Props {
-  name: string;
-  description: string;
-  price: string;
-  imageStyle: string;
+  entry: CollectionEntry<"menu">;
 }
 
-const { name, description, price, imageStyle } = Astro.props;
+const { entry } = Astro.props;
+const { name, description, price, currency, image } = entry.data;
+const priceLabel = `${currency}${price}`;
 ---
 <article class="bg-paper border border-espresso/10 rounded-card overflow-hidden grid grid-cols-[120px_1fr] md:grid-cols-[200px_1fr] transition-transform transition-shadow duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(43,26,18,0.12)]">
-  <div
-    class="relative dish-img"
-    style={`background: ${imageStyle};`}
-    aria-hidden="true"
-  ></div>
+  <div class="relative">
+    <Image
+      src={image}
+      alt={name}
+      width={400}
+      height={300}
+      loading="lazy"
+      decoding="async"
+      class="w-full h-full object-cover block"
+    />
+  </div>
   <div class="p-6">
     <h3 class="font-serif text-xl md:text-2xl font-semibold text-espresso m-0 mb-1.5">{name}</h3>
     <p class="text-text-muted text-[15px] leading-relaxed m-0 mb-3">{description}</p>
-    <p class="font-serif text-copper font-semibold text-base m-0">{price}</p>
+    <p class="font-serif text-copper font-semibold text-base m-0">{priceLabel}</p>
   </div>
 </article>
-
-<style>
-  .dish-img::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 60%, rgba(43, 26, 18, 0.15));
-  }
-</style>
