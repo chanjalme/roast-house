@@ -2,6 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import ValueStrip from "../components/ValueStrip.astro";
+import SectionHead from "../components/SectionHead.astro";
+import MenuItem from "../components/MenuItem.astro";
+import StoryTeaser from "../components/StoryTeaser.astro";
+import QuoteBlock from "../components/QuoteBlock.astro";
+import VisitTeaser from "../components/VisitTeaser.astro";
 import { site } from "../data/site.ts";
 
 const valueProps = [
@@ -9,6 +14,44 @@ const valueProps = [
   { icon: "🥐", label: "Pastries baked daily" },
   { icon: "🌱", label: "Direct trade since 2014" },
   { icon: "📚", label: "Free wifi · all-day workspace" },
+];
+
+const featuredMenu = [
+  {
+    name: "House Espresso",
+    description: "Our flagship blend. Notes of dark chocolate, brown sugar, and ripe cherry. Pulled short or long.",
+    price: "₱120 · single shot",
+    imageStyle: "radial-gradient(circle at 30% 30%, #6e3e22, #2b1a12)",
+  },
+  {
+    name: "Cortado",
+    description: "Equal parts espresso and steamed milk. Velvety, balanced, and quietly satisfying.",
+    price: "₱160",
+    imageStyle: "radial-gradient(circle at 30% 30%, #c69b7b, #6e3e22)",
+  },
+  {
+    name: "Single-Origin Pour-Over",
+    description: "Rotating beans from Sagada, Benguet, or Mt. Apo. Brewed by hand on a V60. Ask the barista.",
+    price: "₱180",
+    imageStyle: "radial-gradient(circle at 30% 30%, #b86b3a, #4a2e1f)",
+  },
+  {
+    name: "Almond Croissant",
+    description: "Twice-baked with frangipane filling. Flaky, buttery, and shamelessly indulgent.",
+    price: "₱140",
+    imageStyle: "radial-gradient(circle at 30% 30%, #efddc1, #b86b3a)",
+  },
+];
+
+const storyParagraphs = [
+  "Roast House started in 2014 as a corner kiosk with one machine and a stubborn obsession with doing things slowly. Today we roast our own beans, work directly with farmers in the Cordilleras, and still pull every shot by hand.",
+  "We don't chase trends. We just want to make you the best cup you'll have today.",
+];
+
+const stats = [
+  { value: "11", label: "years" },
+  { value: "34", label: "farms partnered" },
+  { value: "1.2M", label: "cups poured" },
 ];
 ---
 <BaseLayout title={site.name} description={site.description}>
@@ -20,5 +63,40 @@ const valueProps = [
     primaryCta={{ label: "See the menu", href: "/menu" }}
     secondaryCta={{ label: "Get directions →", href: "/visit" }}
   />
+
   <ValueStrip items={valueProps} />
+
+  <section id="menu" class="py-24">
+    <div class="mx-auto max-w-[1140px] px-7">
+      <SectionHead
+        kicker="The menu"
+        title="Hand-picked, hand-pulled."
+        lede="A short menu, done right. Rotating seasonally with our roaster's pick of the month."
+      />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {featuredMenu.map((item) => (
+          <MenuItem
+            name={item.name}
+            description={item.description}
+            price={item.price}
+            imageStyle={item.imageStyle}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <StoryTeaser
+    kicker="Our story"
+    title="Eleven years of getting it right."
+    paragraphs={storyParagraphs}
+    stats={stats}
+  />
+
+  <QuoteBlock
+    quote="Quietly the best espresso in the city. The kind of place you walk past once, come back to twice, and end up there every Sunday."
+    attribution="— Manila Coffee Review"
+  />
+
+  <VisitTeaser />
 </BaseLayout>

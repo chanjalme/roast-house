@@ -1,0 +1,23 @@
+---
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  stats: Stat[];
+}
+
+const { stats } = Astro.props;
+---
+<dl class="bg-espresso text-foam rounded-card grid grid-cols-3 gap-3 p-9 px-6 text-center m-0">
+  {stats.map((stat) => (
+    <div class="py-2 px-1">
+      <dt class="sr-only">{stat.label}</dt>
+      <dd class="m-0 flex flex-col">
+        <strong class="font-serif font-extrabold text-cream text-4xl leading-none mb-1.5">{stat.value}</strong>
+        <span class="text-[13px] tracking-wider text-foam/70">{stat.label}</span>
+      </dd>
+    </div>
+  ))}
+</dl>
