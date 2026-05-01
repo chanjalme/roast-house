@@ -3,6 +3,10 @@ import "../styles/global.css";
 import { site } from "../data/site.ts";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+// @ts-ignore - Fontsource ships these subset files but no TS types for the deep paths
+import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url";
+// @ts-ignore
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 interface Props {
   title?: string;
@@ -27,6 +31,8 @@ const canonical = Astro.site
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <title>{fullTitle}</title>
