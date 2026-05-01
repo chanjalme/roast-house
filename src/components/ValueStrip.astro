@@ -1,0 +1,22 @@
+---
+interface Item {
+  icon: string;
+  label: string;
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+---
+<aside class="relative z-10 mx-auto max-w-[1140px] px-7" aria-label="At a glance">
+  <ul class="bg-paper border border-espresso/10 rounded-card grid grid-cols-2 md:grid-cols-4 gap-4 p-5 text-coffee text-sm font-medium -mt-10 md:-mt-10 list-none m-0">
+    {items.map((item) => (
+      <li class="inline-flex items-center gap-2.5">
+        <span class="text-lg" aria-hidden="true">{item.icon}</span>
+        <span>{item.label}</span>
+      </li>
+    ))}
+  </ul>
+</aside>

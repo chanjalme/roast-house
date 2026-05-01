@@ -20,3 +20,17 @@
 
   --radius-card: 1.125rem;
 }
+
+@layer base {
+  body {
+    background:
+      radial-gradient(ellipse 80% 60% at 70% -10%, rgba(184, 107, 58, 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 0% 30%, rgba(239, 221, 193, 0.5), transparent 60%),
+      var(--color-bg);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.01em;
+  }
+}

@@ -1,0 +1,115 @@
+---
+// Decorative brand illustration. No props.
+// All visual rules below are scoped to this component.
+---
+<div class="cup-stage" aria-hidden="true">
+  <div class="cup">
+    <div class="cup-handle"></div>
+    <div class="cup-body">
+      <div class="cup-foam"></div>
+      <div class="cup-art"></div>
+    </div>
+    <div class="cup-saucer"></div>
+  </div>
+  <div class="steam s1"></div>
+  <div class="steam s2"></div>
+  <div class="steam s3"></div>
+</div>
+
+<style>
+  .cup-stage {
+    position: relative;
+    height: 460px;
+    display: grid;
+    place-items: center;
+  }
+  .cup {
+    position: relative;
+    width: 240px;
+    height: 200px;
+    filter: drop-shadow(0 20px 30px rgba(43, 26, 18, 0.18));
+  }
+  .cup-body {
+    position: relative;
+    width: 220px;
+    height: 180px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-bg-warm) 100%);
+    border-radius: 16px 16px 110px 110px / 16px 16px 80px 80px;
+    border: 3px solid var(--color-espresso);
+    overflow: hidden;
+  }
+  .cup-foam {
+    position: absolute;
+    inset: 8px 8px auto 8px;
+    height: 30px;
+    background: var(--color-foam);
+    border-radius: 50%;
+    border: 2px solid var(--color-cream);
+  }
+  .cup-art {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 16px;
+    background:
+      radial-gradient(circle at 20% 50%, var(--color-coffee) 0 5px, transparent 6px),
+      radial-gradient(circle at 50% 50%, var(--color-coffee) 0 5px, transparent 6px),
+      radial-gradient(circle at 80% 50%, var(--color-coffee) 0 5px, transparent 6px);
+    opacity: 0.7;
+  }
+  .cup-handle {
+    position: absolute;
+    top: 36px;
+    right: -22px;
+    width: 50px;
+    height: 70px;
+    border: 12px solid var(--color-espresso);
+    border-left: none;
+    border-radius: 0 50% 50% 0;
+  }
+  .cup-saucer {
+    position: absolute;
+    left: 50%;
+    bottom: -20px;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 26px;
+    background: var(--color-espresso);
+    border-radius: 50%;
+  }
+  .steam {
+    position: absolute;
+    width: 8px;
+    height: 60px;
+    background: linear-gradient(180deg, transparent, rgba(74, 46, 31, 0.35), transparent);
+    border-radius: 999px;
+    top: 30px;
+    filter: blur(2px);
+    opacity: 0;
+  }
+  .steam.s1 { left: calc(50% - 30px); }
+  .steam.s2 { left: 50%; height: 80px; top: 10px; }
+  .steam.s3 { left: calc(50% + 30px); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .steam {
+      animation: rise 4s ease-in-out infinite;
+    }
+    .steam.s1 { animation-delay: 0s; }
+    .steam.s2 { animation-delay: 0.6s; }
+    .steam.s3 { animation-delay: 1.2s; }
+
+    @keyframes rise {
+      0%   { transform: translateY(10px) scale(0.8); opacity: 0; }
+      30%  { opacity: 0.7; }
+      100% { transform: translateY(-40px) scale(1.2); opacity: 0; }
+    }
+  }
+
+  @media (max-width: 880px) {
+    .cup-stage { height: 320px; }
+  }
+</style>

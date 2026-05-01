@@ -1,0 +1,55 @@
+---
+import Cup from "./Cup.astro";
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  titleEm?: string;
+  lede: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const {
+  eyebrow,
+  title,
+  titleEm,
+  lede,
+  primaryCta,
+  secondaryCta,
+} = Astro.props;
+---
+<section class="mx-auto max-w-[1140px] px-7 grid items-center gap-14 py-14 md:py-14 md:pb-24 md:grid-cols-[1.2fr_1fr] grid-cols-1">
+  <div class="md:order-1 order-2">
+    {eyebrow && (
+      <p class="font-sans text-[13px] uppercase tracking-[0.16em] text-copper font-semibold mb-5">
+        {eyebrow}
+      </p>
+    )}
+    <h1 class="font-serif font-semibold text-espresso leading-[1.02] m-0 text-[clamp(48px,7vw,92px)]">
+      {title}
+      {titleEm && <em class="font-semibold text-copper italic">{titleEm}</em>}
+    </h1>
+    <p class="mt-5 mb-8 text-text-muted text-lg max-w-[520px]">{lede}</p>
+    <div class="flex items-center gap-2 flex-wrap">
+      <a
+        href={primaryCta.href}
+        class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-espresso text-foam font-semibold text-sm transition-colors hover:bg-coffee focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+      >
+        {primaryCta.label}
+      </a>
+      {secondaryCta && (
+        <a
+          href={secondaryCta.href}
+          class="inline-flex items-center justify-center px-2 py-3.5 text-copper font-semibold text-sm transition-colors hover:text-copper-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded-sm"
+        >
+          {secondaryCta.label}
+        </a>
+      )}
+    </div>
+  </div>
+
+  <div class="md:order-2 order-1">
+    <Cup />
+  </div>
+</section>

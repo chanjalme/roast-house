@@ -1,20 +1,24 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import ValueStrip from "../components/ValueStrip.astro";
 import { site } from "../data/site.ts";
+
+const valueProps = [
+  { icon: "☕", label: "Single-origin beans" },
+  { icon: "🥐", label: "Pastries baked daily" },
+  { icon: "🌱", label: "Direct trade since 2014" },
+  { icon: "📚", label: "Free wifi · all-day workspace" },
+];
 ---
 <BaseLayout title={site.name} description={site.description}>
-  <section class="mx-auto max-w-[1140px] px-7 py-16">
-    <p class="font-sans text-sm uppercase tracking-[0.16em] text-copper font-semibold mb-4">
-      Phase 2: Shell preview
-    </p>
-    <h1 class="font-serif text-5xl md:text-6xl font-semibold text-espresso leading-tight">
-      Roast House
-    </h1>
-    <p class="mt-4 text-lg text-text-muted max-w-prose">
-      {site.description}
-    </p>
-    <p class="mt-8 text-sm text-coffee">
-      The brand palette, Fraunces serif, and Inter sans are now wired through Tailwind v4 theme tokens. Header and Footer chrome are slotted in from BaseLayout. Phase 3 ports the prototype hero in here.
-    </p>
-  </section>
+  <Hero
+    eyebrow="Open daily · 7am — 6pm"
+    title="Slow coffee, "
+    titleEm="made with care."
+    lede="A neighborhood roastery and café. Single-origin beans, hand-pulled espresso, and pastries baked at 5am every morning."
+    primaryCta={{ label: "See the menu", href: "/menu" }}
+    secondaryCta={{ label: "Get directions →", href: "/visit" }}
+  />
+  <ValueStrip items={valueProps} />
 </BaseLayout>
