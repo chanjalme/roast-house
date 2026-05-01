@@ -7,7 +7,7 @@ Roast House evolves from a single static HTML+CSS prototype into a multi-page, d
 ## Phases
 
 - [x] **Phase 1: Scaffold** — Astro 5 + Tailwind v4 baseline with one styled placeholder page (completed 2026-05-01)
-- [ ] **Phase 2: Shell** — BaseLayout, header, footer, design tokens, self-hosted fonts
+- [x] **Phase 2: Shell** — BaseLayout, header, footer, design tokens, self-hosted fonts (completed 2026-05-01)
 - [ ] **Phase 3: Home Page** — Port the prototype's home page sections into Astro components
 - [ ] **Phase 4: Menu + Content Collection** — Astro content collection for menu items, full menu page, refactor home featured strip
 - [ ] **Phase 5: Story, Visit, Depth + Gallery** — Story page, Visit page, Journal/Beans page, photo gallery
@@ -54,7 +54,7 @@ Plans:
 4. Footer links use real placeholder URLs or are removed entirely (zero `href="#"`)
 5. `src/data/site.ts`, `src/data/nav.ts`, `src/data/hours.ts` are imported and rendered on the page (single source of truth verified)
 
-**Plans:** TBD (estimated 2 plans)
+**Plans:** 0/2 plans complete
 
 Plans:
 - [ ] 02-01: BaseLayout + global CSS + theme tokens + font wiring
@@ -188,7 +188,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Scaffold | 0/2 | Complete    | 2026-05-01 |
-| 2. Shell | 0/2 | Not started | - |
+| 2. Shell | 0/2 | Complete    | 2026-05-01 |
 | 3. Home Page | 0/2 | Not started | - |
 | 4. Menu + Content Collection | 0/2 | Not started | - |
 | 5. Story, Visit, Depth + Gallery | 0/3 | Not started | - |

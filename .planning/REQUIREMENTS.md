@@ -18,12 +18,12 @@ Requirements for the deployable portfolio piece. Each maps to a roadmap phase.
 
 ### Shell (layout + design tokens)
 
-- [ ] **SHELL-01**: Single `src/layouts/BaseLayout.astro` exists with `<html>`, `<head>`, font preload links, global CSS import, `<Header />`, `<slot />`, `<Footer />`. Props: `title`, `description`, optional `ogImage`
-- [ ] **SHELL-02**: `src/styles/global.css` declares brand `@theme` tokens ported from prototype palette (espresso, coffee, copper, copper-2, cream, foam, paper, bg, bg-warm, text, text-muted) and font stacks (`--font-serif`, `--font-sans`)
-- [ ] **SHELL-03**: `Header.astro` renders the brand mark, navigation links to all 5 pages, and a "Find us" CTA. Mobile menu pattern (disclosure or vanilla JS toggle) keyboard-accessible at <=480px width
-- [ ] **SHELL-04**: `Footer.astro` renders brand, copyright, social links, repeated address. Footer links use real placeholder URLs or are removed (no `href="#"`)
-- [ ] **SHELL-05**: `SectionHead.astro` reusable component (kicker + h2 + lede) used wherever the editorial section pattern repeats
-- [ ] **SHELL-06**: `src/data/site.ts`, `src/data/nav.ts`, `src/data/hours.ts` exported as the single source of truth for site name/tagline/contact, navigation, and hours
+- [x] **SHELL-01**: Single `src/layouts/BaseLayout.astro` exists with `<html>`, `<head>`, font preload links, global CSS import, `<Header />`, `<slot />`, `<Footer />`. Props: `title`, `description`, optional `ogImage`
+- [x] **SHELL-02**: `src/styles/global.css` declares brand `@theme` tokens ported from prototype palette (espresso, coffee, copper, copper-2, cream, foam, paper, bg, bg-warm, text, text-muted) and font stacks (`--font-serif`, `--font-sans`)
+- [x] **SHELL-03**: `Header.astro` renders the brand mark, navigation links to all 5 pages, and a "Find us" CTA. Mobile menu pattern (disclosure or vanilla JS toggle) keyboard-accessible at <=480px width
+- [x] **SHELL-04**: `Footer.astro` renders brand, copyright, social links, repeated address. Footer links use real placeholder URLs or are removed (no `href="#"`)
+- [x] **SHELL-05**: `SectionHead.astro` reusable component (kicker + h2 + lede) used wherever the editorial section pattern repeats
+- [x] **SHELL-06**: `src/data/site.ts`, `src/data/nav.ts`, `src/data/hours.ts` exported as the single source of truth for site name/tagline/contact, navigation, and hours
 
 ### Home page
 
@@ -161,12 +161,12 @@ Updated during roadmap creation. Each requirement maps to exactly one phase.
 | SETUP-04 | Phase 1 | Complete |
 | SETUP-05 | Phase 1 | Complete |
 | SETUP-06 | Phase 1 | Complete |
-| SHELL-01 | Phase 2 | Pending |
-| SHELL-02 | Phase 2 | Pending |
-| SHELL-03 | Phase 2 | Pending |
-| SHELL-04 | Phase 2 | Pending |
-| SHELL-05 | Phase 2 | Pending |
-| SHELL-06 | Phase 2 | Pending |
+| SHELL-01 | Phase 2 | Complete |
+| SHELL-02 | Phase 2 | Complete |
+| SHELL-03 | Phase 2 | Complete |
+| SHELL-04 | Phase 2 | Complete |
+| SHELL-05 | Phase 2 | Complete |
+| SHELL-06 | Phase 2 | Complete |
 | HOME-01 | Phase 3 | Pending |
 | HOME-02 | Phase 3 | Pending |
 | HOME-03 | Phase 3 | Pending |
